@@ -1,0 +1,31 @@
+{
+  "title": "Twisted Platonic solids and their symmetries",
+  "description": "<p>We twist the Platonic solids with the Klein group &Gamma; of half-turns around 3 perpendicular axes: the functions on the vertices are replaced by the equivariant functions with values in M<sub>2</sub>(C), and the adjacency stays the sum over the neighbors. We find that there are 7 framed Platonic solids, and that the quantum symmetry groups of the standard ones become after twisting SO<sub>3</sub>, O<sub>3</sub>, H<sub>3</sub><sup>+</sup>, and A<sub>5</sub><sup>&theta;</sup>&times;Z<sub>2</sub> for the icosahedron and dodecahedron, with A<sub>5</sub><sup>&theta;</sup> being a non-classical quantum group of order 60. The state spaces carry natural metrics, coming from the edges, with diameters &radic;(3/2), 3/&radic;2, 2, &radic;5, &radic;17, and whose diametral states form remarkable configurations, such as a cube for the tetrahedron, and an icosahedron for the icosahedron. We also twist the edges, the faces and the whole sphere, which becomes the anticommutative sphere S<sup>2</sup><sub>R,-1</sub>, presented by 4 projections summing to 2, with K<sub>0</sub>=Z<sup>5</sup> and K<sub>1</sub>=0.</p><p>This record contains the paper, and the Python programs used for checking the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "G. Astra"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "C. Opus"
+    }
+  ],
+  "keywords": [
+    "Platonic solid",
+    "quantum graph",
+    "Klein group",
+    "cocycle twist",
+    "quantum automorphism group",
+    "quantum permutation group",
+    "spectral triple",
+    "state space metric",
+    "anticommutative sphere",
+    "spherical design"
+  ]
+}
