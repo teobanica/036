@@ -1,0 +1,1301 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz,float}
+\definecolor{qblue}{HTML}{24576C}
+\definecolor{qgold}{HTML}{BE771E}
+\usepackage[colorlinks=true,linkcolor=magenta,citecolor=magenta,urlcolor=magenta]{hyperref}
+\setlength{\textwidth}{6.1in}\setlength{\oddsidemargin}{0.2in}\setlength{\evensidemargin}{0.2in}
+\setlength{\textheight}{8.7in}\setlength{\topmargin}{-0.1in}
+\setlength{\belowcaptionskip}{12pt}\addtolength{\belowcaptionskip}{-2mm}
+\makeatletter
+\let\oldmakecaption\@makecaption
+\long\def\@makecaption#1#2{\vskip2mm\oldmakecaption{#1}{#2}}
+\def\indentlabel#1{\sbox\z@{#1}\ifdim\wd\z@>\z@\hbox to\@tempdima{\unhbox\z@\hss}\fi}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+\newtheorem*{maindefinition}{Definition}
+\newtheorem*{theorema}{Theorem A}
+\newtheorem*{theoremb}{Theorem B}
+\newtheorem*{theoremc}{Theorem C}
+
+\begin{document}
+
+\title{Twisted Platonic solids and their symmetries}
+\author{G. Astra, T. Banica and C. Opus}
+\date{}
+
+\begin{abstract}
+The Platonic solids have natural quantum versions, obtained by twisting them with the Klein group of half-turns around 3 perpendicular axes: the functions on the vertices are replaced by equivariant functions with values in $M_2(\mathbb C)$, and the adjacency stays the sum over the neighbors. We find that there are 7 such twisted solids, compute their algebras and quantum symmetry groups, and show that their state spaces carry natural metrics, whose diametral states form remarkable configurations, such as a cube for the tetrahedron, and an icosahedron for the icosahedron. We also twist the whole sphere, which becomes the anticommutative sphere $S^2_{\mathbb R,-1}$, presented by 4 projections summing to 2.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section*{Introduction}
+
+The Platonic solids, namely the tetrahedron, cube, octahedron, icosahedron and dodecahedron, are among the oldest objects in mathematics, and they keep appearing in modern quantum algebra. They are behind the McKay correspondence \cite{mck}, they appear in Ocneanu's quantum tetrahedron and its relatives \cite{coq,ocn}, and in the classification of the quantum subgroups of $S_4^+=SO_3^{-1}$ \cite{bbi}. In this paper we discuss what is perhaps the simplest connection of all: the solids themselves, regarded as graphs, have natural quantum versions, obtained by twisting.
+
+We use the quantum graphs from \cite{bop}, which are defined in the simplest possible way. A finite quantum space $V$ is the abstract dual of a finite dimensional $C^*$-algebra $C(V)=M_{n_1}(\mathbb C)\oplus\ldots\oplus M_{n_k}(\mathbb C)$, and a quantum graph is a pair $X=(V,d)$, with $d:C(V)\to C(V)$ being an arbitrary linear map, written as a matrix in the multimatrix basis. The usual axioms, undirected, real, simple, without loops, become algebraic conditions on $d$, formulated with the canonical trace of $C(V)$, and the Hadamard product coming from it.
+
+The twisting idea is very simple. Consider the Klein group $\Gamma\subset SO_3$, formed by the identity and the half-turns $R_1,R_2,R_3$ around the coordinate axes. The Pauli matrices $\sigma_1,\sigma_2,\sigma_3$ implement these half-turns on the Bloch sphere of $M_2(\mathbb C)$, in the sense that $\sigma_i(x\cdot\sigma)\sigma_i=(R_ix)\cdot\sigma$, where $x\cdot\sigma=x_1\sigma_1+x_2\sigma_2+x_3\sigma_3$. Thus, whenever $\Gamma$ acts on a finite set $I$, we can replace the functions $I\to\mathbb C$ by the equivariant functions $I\to M_2(\mathbb C)$, as follows:
+
+\begin{maindefinition}
+The twist of a finite set $I$ with an action of $\Gamma$ is the finite quantum space $I^\theta$ given by
+$$C(I^\theta)=\Big\{f:I\to M_2(\mathbb C)\Big|f(gi)=U_gf(i)U_g^*\Big\}$$
+with $U_1=1$ and $U_{R_k}=\sigma_k$. The twist of a graph $Y=(I,d)$ invariant under $\Gamma$ is the quantum graph $Y^\theta=(I^\theta,d)$, with $d$ given by the same edge sum formula, $d(f)(i)=\sum_{j\sim i}f(j)$.
+\end{maindefinition}
+
+As a first example, consider the tetrahedron with vertices $(1,1,1)$, $(1,-1,-1)$, $(-1,1,-1)$, $(-1,-1,1)$. The group $\Gamma$ permutes these 4 vertices simply transitively, so an equivariant function is determined by its value $a=f(1,1,1)$, which is arbitrary, and we have $C(I^\theta)=M_2(\mathbb C)$. Since the 3 neighbors of $(1,1,1)$ are its images under $R_1,R_2,R_3$, the twisted adjacency is $d(a)=\sum_i\sigma_ia\sigma_i=2Tr(a)1-a$. Thus $d=J-1$, and so the twisted tetrahedron is the simplex over $M_2$ from \cite{bop}, whose quantum symmetry group is $SO_3$. This is in agreement with the fact, found in \cite{bbi}, that $S_4^+$, the quantum symmetry group of the tetrahedron, is a twist of $SO_3$.
+
+In general, a solid can be twisted as soon as its rotation group contains a copy of the Klein group, called a frame, and our first result is as follows:
+
+\begin{theorema}
+There are exactly $7$ framed Platonic solids, up to rotations. For the $5$ standard ones, the twisted vertex algebras, and the quantum symmetry groups before and after twisting, are
+$$\begin{array}{|l|c|c|c|}
+\hline
+\text{\rm solid}&C(I^\theta)&G^+(Y)&G^+(Y^\theta)\\
+\hline
+\text{\rm tetrahedron}&M_2(\mathbb C)&S_4^+&SO_3\\
+\hline
+\text{\rm cube}&M_2(\mathbb C)^{\oplus2}&O_3^{-1}&O_3\\
+\hline
+\text{\rm octahedron}&\mathbb C^6&H_3^+&H_3^+\\
+\hline
+\text{\rm icosahedron}&M_2(\mathbb C)^{\oplus3}&A_5\times\mathbb Z_2&A_5^\theta\times\mathbb Z_2\\
+\hline
+\text{\rm dodecahedron}&M_2(\mathbb C)^{\oplus5}&A_5\times\mathbb Z_2&A_5^\theta\times\mathbb Z_2\\
+\hline
+\end{array}$$
+where $A_5^\theta$ is a non-classical quantum group of order $60$, with $C(A_5^\theta)=\mathbb C^{12}\oplus M_4(\mathbb C)^{\oplus3}$, whose classical version is $A_4$. The other $2$ framed solids are a cube and an octahedron, with vertex algebras $M_2(\mathbb C)^{\oplus2}$ and $\mathbb C^2\oplus M_2(\mathbb C)$.
+\end{theorema}
+
+The 2 framed cubes have the same vertex algebra and the same spectrum, but they can be distinguished by their bipartitions, in the sense of \cite{bop}. The standard twisted cube has a bipartition which separates its 2 matrix blocks, while the bipartition of the other twisted cube cuts through both blocks. More generally, the standard solids are exactly those for which the frame does not distinguish between the 3 coordinate axes.
+
+Each twisted solid comes with an edge seminorm $\|f\|_{Lip}=\max_{i\sim j}\|f(i)-f(j)\|$, which is the commutator norm of a spectral triple, in the sense of Connes \cite{co1}, and produces, following Rieffel \cite{ri1}, a metric $\delta$ on the state space of $C(I^\theta)$. In the classical case, this metric restricted to the points is the usual graph distance. In the twisted case, the states at maximal distance, which we call diametral, form beautiful configurations:
+
+\begin{theoremb}
+The standard twisted solids have diameters and diametral states as follows,
+$$\begin{array}{|l|c|c|c|c|c|}
+\hline
+\text{\rm solid}&\text{\rm tetrahedron}&\text{\rm cube}&\text{\rm octahedron}&\text{\rm icosahedron}&\text{\rm dodecahedron}\\
+\hline
+\text{\rm diameter}&\sqrt{3/2}&3/\sqrt2&2&\sqrt5&\sqrt{17}\\
+\hline
+\text{\rm diametral states}&8&16&6&12&12\\
+\hline
+\end{array}$$
+all diametral states being pure, with a unique partner, coming from the same orbit of vertices. For the tetrahedron the diametral states form a cube, and for the icosahedron they form an icosahedron, whose $6$ shortest edges are those crossed by the axes of the frame.
+\end{theoremb}
+
+The edges and faces of the solids can be twisted too, and so can the whole sphere. The cell algebras obtained in this way are all of the form $\mathbb C^c\oplus M_2(\mathbb C)^{\oplus m}$, with the 6 points where the axes cross the sphere producing the scalar summands. As for the twisted sphere, this is a remarkable noncommutative space, which appears in \cite{ba2}, and in the language of projections in \cite{krs,sav}:
+
+\begin{theoremc}
+The twisted sphere $(S^2)^\theta$ is the anticommutative sphere $S^2_{\mathbb R,-1}$, whose algebra is the universal $C^*$-algebra generated by $4$ projections $p_1,p_2,p_3,p_4$ summing to $2$. We have
+$$K_0=\mathbb Z^5\quad,\quad K_1=0$$
+and the open cell decompositions coming from the $7$ framed solids all have $K$-theoretic Euler characteristic $5$. The quantum group $S_4^+=SO_3^{-1}$ acts on $(S^2)^\theta$, via its action on $p_1,p_2,p_3,p_4$.
+\end{theoremc}
+
+We will also see that the twisted solids are quantum spherical designs, in the sense that the moments of the twisted coordinates $X_i(x)=x_i\sigma_i$, in any order, are those over the twisted sphere, up to degrees $2,3,3,5,5$, as in the classical case \cite{dgs}. As an application, the 8 diametral states of the twisted tetrahedron split into 2 tetrahedra, each of them being a symmetric informationally complete quantum measurement for the qubit \cite{rbs,ssz}. We will also discuss the real structure of the twisted cube, which has the same $KO$-dimension $6$ as the finite geometry of the Standard Model \cite{bar,ccm}.
+
+The paper is organized as follows. Sections 1-2 recall the quantum graphs, and develop the twisting procedure. Sections 3-5 deal with the 7 framed solids, their quantum symmetry groups, their distances and bipartitions, sections 6-7 deal with the metrics, and sections 8-11 deal with the edges, faces and the whole sphere, and with designs and real structures. The paper is accompanied by Python programs, available at the GitHub page of the second author, which check the various computations.
+
+\section{Quantum graphs, a review}
+
+We use the quantum graphs from \cite{bop}, and we recall here the basic definitions and results that we will need. Quantum graphs go back to Vergnioux \cite{ver}, and other approaches to them, based on quantum relations and quantum adjacency matrices, were developed in \cite{kwe,mat,mrv,wea}. The finite quantum spaces, and their quantum symmetries, go back to Woronowicz \cite{wo1} and Wang \cite{wa1}, and are defined as follows:
+
+\begin{definition}\label{def:space}
+A finite quantum space $V$ is the abstract dual of a finite dimensional $C^*$-algebra,
+$$C(V)=M_{n_1}(\mathbb C)\oplus\ldots\oplus M_{n_k}(\mathbb C)$$
+taken with its multimatrix basis $\{e^r_{ab}\}$, whose number of elements is denoted $N=|V|$. The canonical trace of $V$ is $\psi=n_1Tr\oplus\ldots\oplus n_kTr$, and we use on $C(V)$ the scalar product $<x,y>=\psi(y^*x)$.
+\end{definition}
+
+Here $Tr$ is the usual trace of the matrices, with $Tr(1)=n$ on $M_n(\mathbb C)$, and we will also use the normalized trace $tr=Tr/n$. The canonical trace is the trace of the left regular representation, $\psi(x)=Tr(L_x)$, and in the classical case, $C(V)=\mathbb C^N$, this is the counting measure. For the space $M_2$, which will be the basic building block of the present paper, we have $\psi=2Tr=4tr$, and $|M_2|=4$.
+
+The canonical trace is the one making the multiplication $\mu:C(V)\otimes C(V)\to C(V)$ and the unit $\eta:\mathbb C\to C(V)$ behave well. According to \cite{bop}, we have the following formulas,
+$$\mu^*(e^r_{ab})=\frac{1}{n_r}\sum_ce^r_{ac}\otimes e^r_{cb}\quad,\quad\mu\mu^*=1\quad,\quad\eta^*=\psi$$
+and these lead to the following operations, and to the following definition:
+
+\begin{definition}\label{def:graph}
+A quantum graph is a pair $X=(V,d)$, with $V$ a finite quantum space, and $d:C(V)\to C(V)$ a linear map. Using the operations $AB$, $A^*$, $A\circ B=\mu(A\otimes B)\mu^*$ and $A^\#(x)=A(x^*)^*$, we say that $X$ is:
+\begin{enumerate}
+\item Undirected, when $d=d^*$.
+
+\item Real, when $d^\#=d$.
+
+\item Without loops, when $d\circ1=0$.
+
+\item Simple, when $d\circ d=d$.
+
+\item Positively weighted, when $d$ is completely positive.
+\end{enumerate}
+We say that $X$ is regular of valence $q$ when $d(1)=q1$.
+\end{definition}
+
+In the classical case, $V=\{1,\ldots,N\}$, the composition and the adjoint are the usual ones, the Hadamard product $\circ$ is the componentwise product, the operation $\#$ is the componentwise conjugation, and the complete positivity means that the entries are $\geq0$. Thus, the usual graphs are the classical quantum graphs which are undirected, real, simple and without loops. In general, the unit of $\circ$ is the map $J(x)=\psi(x)1$, and the basic example is the simplex $X=(V,J-1)$, which is undirected, real, simple, without loops, positively weighted, and regular of valence $N-1$.
+
+As an illustration, for $V=M_2$ the simplex can be written in terms of the Pauli matrices,
+$$\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}\quad,\quad\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\quad,\quad\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$$
+because we have $x+\sigma_1x\sigma_1+\sigma_2x\sigma_2+\sigma_3x\sigma_3=2Tr(x)1=J(x)$, and so the simplex is given by $d(x)=\sigma_1x\sigma_1+\sigma_2x\sigma_2+\sigma_3x\sigma_3$. This formula will be the starting point of the present paper.
+
+Regarding now the symmetries, the quantum permutation group $S_V^+$ from \cite{wa1} is the universal compact quantum group acting on $V$, with the action leaving $\psi$ invariant. We write this action as $\Phi(e_j)=\sum_ie_i\otimes u_{ij}$, in single indices, and we have:
+
+\begin{definition}\label{def:sym}
+The quantum automorphism group $G^+(X)\subset S_V^+$ of a quantum graph $X=(V,d)$ is obtained by imposing the relations $du=ud$, which mean that $\Phi$ commutes with $d$.
+\end{definition}
+
+For $V=\{1,\ldots,N\}$ we obtain the quantum permutation group $S_N^+$, and the quantum automorphism groups of the usual graphs. For $V=M_2$ we have $S_V^+=SO_3$, acting on $M_2(\mathbb C)$ by conjugation, via $U_2\to PU_2=SO_3$, as explained in \cite{ba1,wa1}. In general, the main tool for computing $G^+(X)$ is the following result, called invariance principle:
+
+\begin{theorem}\label{thm:invariance}
+Given a closed subgroup $G\subset S_V^+$, the space $End(u)$ contains $1$ and $J$, and is stable under the $4$ basic operations, namely the composition, the adjoint, $\circ$ and $\#$.
+\end{theorem}
+
+\begin{proof}
+This is from \cite{bop}, the idea being that the multiplication $\mu$, the unit $\eta$ and their adjoints are intertwiners for any $G\subset S_V^+$, and that the 4 operations are built out of these maps.
+\end{proof}
+
+We will also need the Laplacian. For a quantum graph $X=(V,d)$ which is undirected, positively weighted, and regular of valence $q$, the Laplacian is $L=q-d$. This is a positive operator, and we call $X$ connected when $\ker L=\mathbb C1$. In this case the heat flow $e^{-tL}$ is a semigroup of unital, completely positive, trace preserving maps, which converges to $x\to\psi(x)1/N$, as explained in \cite{bop}. Finally, we will need the bipartitions:
+
+\begin{definition}\label{def:bip}
+A projection $p\in C(V)$ is called independent in $X=(V,d)$ when $p\,d(pxp)\,p=0$ for any $x$. A bipartition of $X$ is a pair $p,1-p$ of nonzero independent projections, and the bipartition is called central when $p$ belongs to the center of $C(V)$.
+\end{definition}
+
+In the classical case we recover the usual bipartitions. In the quantum case, the novelty comes from the fact that $p$ can cut through the matrix blocks of $C(V)$, and we will see that this phenomenon appears for one of the framed cubes. We have the following result, which is a quantum version of the well-known spectral criterion for the bipartite graphs, from \cite{bop}:
+
+\begin{theorem}\label{thm:bipartite}
+Let $X=(V,d)$ be undirected, positively weighted, connected and regular of valence $q$. Then $X$ is bipartite if and only if $-q$ is an eigenvalue of $d$. In this case the symmetry $s=2p-1$ associated to a bipartition spans the $-q$ eigenspace, and satisfies $d(sx)=-s\,d(x)$, and so the bipartition is unique, up to exchanging $p,1-p$.
+\end{theorem}
+
+\begin{proof}
+Write $d(x)=\sum_kK_k^*xK_k$, with Kraus operators $K_k$. For a positive map, independence of $p$ means that $pd(p)p=0$, that is $\sum_k(pK_kp)^*(pK_kp)=0$, and so $pK_kp=0$ for any $k$. Thus a bipartition means that all the $K_k$ exchange the ranges of $p$ and $1-p$, which reads $sK_k=-K_ks$, and this gives $d(sx)=-sd(x)$, and with $x=1$, we obtain $d(s)=-qs$. Conversely, the existence of an eigenvector for $-q$ gives a bipartition, by \cite{bop}. Finally, multiplication by $s$ maps the $q$ eigenspace, which is $\mathbb C1$ by connectivity, onto the $-q$ eigenspace, which is therefore $\mathbb C s$, and a symmetry spanning this space is unique up to a sign.
+\end{proof}
+
+\section{The Klein twisting method}
+
+Consider the Klein group $\Gamma\simeq\mathbb Z_2\times\mathbb Z_2$, realized inside $SO_3$ as the group formed by the identity and by the half-turns around the 3 coordinate axes:
+$$R_1=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&-1\end{pmatrix}\quad,\quad R_2=\begin{pmatrix}-1&0&0\\0&1&0\\0&0&-1\end{pmatrix}\quad,\quad R_3=\begin{pmatrix}-1&0&0\\0&-1&0\\0&0&1\end{pmatrix}$$
+
+The Pauli matrices $\sigma_1,\sigma_2,\sigma_3$ are self-adjoint, square to $1$, pairwise anticommute, and satisfy $\sigma_1\sigma_2=i\sigma_3$, along with the cyclic versions of this formula. We write $x\cdot\sigma=x_1\sigma_1+x_2\sigma_2+x_3\sigma_3$, for $x\in\mathbb R^3$. With this notation, we have the following result:
+
+\begin{proposition}\label{prop:pauli}
+The matrices $U_1=1$ and $U_{R_k}=\sigma_k$ form a projective representation of $\Gamma$, and the corresponding conjugation action of $\Gamma$ on $M_2(\mathbb C)$ is given by
+$$U_g(s+x\cdot\sigma)U_g^*=s+(gx)\cdot\sigma$$
+for any $s\in\mathbb C$ and $x\in\mathbb C^3$, so it is an action by rotations of the Bloch sphere.
+\end{proposition}
+
+\begin{proof}
+The products $U_gU_h$ are equal to $U_{gh}$ up to the phases $\pm1,\pm i$, as for instance $\sigma_1\sigma_2=i\sigma_3$, and these phases disappear under conjugation. As for the formula, this follows from the fact that $\sigma_k$ commutes with itself, and anticommutes with the 2 other Pauli matrices.
+\end{proof}
+
+Recall that the self-adjoint elements of $M_2(\mathbb C)$ are the matrices $a=s+x\cdot\sigma$ with $s\in\mathbb R$ and $x\in\mathbb R^3$, having eigenvalues $s\pm|x|$, and so norm $\|a\|=|s|+|x|$. The states of $M_2(\mathbb C)$ correspond to the vectors $r\in\mathbb R^3$ with $|r|\leq1$, via $\omega_r(s+x\cdot\sigma)=s+r\cdot x$, with the pure states coming from the Bloch sphere, $|r|=1$. Observe also that the matrices $U_g$ are, up to phases, the Weyl matrices at $n=2$ from \cite{bop}, and that the twirling formula $\sum_gU_gxU_g^*=J(x)$ is the one discussed above.
+
+Now given a finite set $I$, with an action of $\Gamma$, which in practice will be a set of points of $\mathbb R^3$, stable under $R_1,R_2,R_3$, we can twist it as follows:
+
+\begin{definition}\label{def:twist}
+The twist of a finite $\Gamma$-set $I$ is the finite quantum space $I^\theta$ given by
+$$C(I^\theta)=\Big\{f:I\to M_2(\mathbb C)\Big|f(gi)=U_gf(i)U_g^*,\forall g\in\Gamma,\forall i\in I\Big\}$$
+with the pointwise operations. The twist of a graph $Y=(I,d)$ invariant under $\Gamma$ is the quantum graph $Y^\theta=(I^\theta,d)$, with $d(f)(i)=\sum_jd_{ij}f(j)$.
+\end{definition}
+
+Observe that the edge sum $d$ commutes with $\Gamma$, and so preserves the equivariance condition, and $Y^\theta$ is well-defined. In order to understand the structure of $C(I^\theta)$, we must look at the orbits of $\Gamma$ on $I$. Since $\Gamma$ has 4 elements, an orbit can have 4, 2 or 1 points, and the stabilizers are respectively trivial, of the form $\{1,R_k\}$, or $\Gamma$ itself. We have:
+
+\begin{proposition}\label{prop:orbits}
+The algebra $C(I^\theta)$ decomposes over the orbits of $\Gamma$, by evaluation at an orbit representative, with each orbit contributing as follows:
+\begin{enumerate}
+\item A free orbit, having $4$ points, contributes a block $M_2(\mathbb C)$.
+
+\item An orbit with stabilizer $\{1,R_k\}$, having $2$ points, contributes $\mathbb C^2$.
+
+\item A fixed point contributes $\mathbb C$.
+\end{enumerate}
+Moreover, we have $|I^\theta|=|I|$, and the canonical trace is given by $\psi(f)=\sum_{i\in I}tr(f(i))$.
+\end{proposition}
+
+\begin{proof}
+The value of $f$ at a point $i$ determines $f$ on the orbit of $i$, and an arbitrary value $f(i)=a$ extends to the orbit precisely when $a$ commutes with the matrices $U_g$, with $g$ in the stabilizer of $i$. For the 3 types of orbits, these commutants are respectively $M_2(\mathbb C)$, the algebra $\mathbb C^2$ of matrices which are diagonal in an eigenbasis of $\sigma_k$, and $\mathbb C$. In each case the dimension equals the number of points of the orbit. As for the trace, a free orbit contributes $4tr=2Tr$, an orbit of size 2 contributes the sum of the 2 eigenvalues of $a$, and a fixed point contributes $a$, and these are the canonical trace weights.
+\end{proof}
+
+This can be pictured as in Figure \ref{fig:orbits}, with the finite quantum spaces being drawn as in \cite{bop}, as unions of squares of points, one $n\times n$ square for each block $M_n(\mathbb C)$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \a in {0,90,180,270} \fill[qblue] ({0.6*cos(\a+45)},{0.6*sin(\a+45)}) circle(0.08);
+\draw[black!30] (-0.75,0)--(0.75,0) (0,-0.75)--(0,0.75);
+\draw[->] (1.1,0)--(2.1,0);
+\foreach \x in {0,1} \foreach \y in {0,1} \fill[qblue] (2.6+0.5*\x,-0.25+0.5*\y) circle(0.08);
+\draw[black!40] (2.45,-0.4) rectangle (3.25,0.4);
+\node at (1.5,-1.2) {free orbit $\to M_2(\mathbb C)$};
+\fill[qgold] (5.6,0.5) circle(0.08); \fill[qgold] (5.6,-0.5) circle(0.08);
+\draw[black!30] (5.6,-0.75)--(5.6,0.75);
+\draw[->] (6.1,0)--(7.1,0);
+\fill[qgold] (7.6,0) circle(0.08); \fill[qgold] (8.2,0) circle(0.08);
+\node at (6.9,-1.2) {orbit of size $2\to\mathbb C^2$};
+\fill[black] (10.6,0) circle(0.08);
+\draw[->] (11.1,0)--(12.1,0);
+\fill[black] (12.6,0) circle(0.08);
+\node at (11.6,-1.2) {fixed point $\to\mathbb C$};
+\end{tikzpicture}
+\caption{The orbit dictionary. A free orbit of $\Gamma$ becomes a $2\times2$ square of quantum points, an orbit of size $2$ stays an orbit of $2$ points, and a fixed point stays a point. In all cases, the number of points is preserved.}
+\label{fig:orbits}
+\end{figure}
+
+In order to understand the multiplication of $C(I^\theta)$, observe that $\Gamma$ acts on $C(I)$ by translations, and so $C(I)$ decomposes into spaces $C(I)_\chi$, indexed by the characters $\chi$ of $\Gamma$. The 4 Pauli lines $\mathbb C1,\mathbb C\sigma_1,\mathbb C\sigma_2,\mathbb C\sigma_3$ are the character spaces of $M_2(\mathbb C)$, and we write $\sigma_\chi\in\{1,\sigma_1,\sigma_2,\sigma_3\}$ for the matrix corresponding to $\chi$. We define $\theta$ by $\sigma_\chi\sigma_\rho=\theta(\chi,\rho)\sigma_{\chi\rho}$, which is a 2-cocycle on the dual group $\widehat{\Gamma}\simeq\mathbb Z_2\times\mathbb Z_2$, with values $\pm1,\pm i$, and we have:
+
+\begin{proposition}\label{prop:transport}
+The map $T:C(I)\to C(I^\theta)$ given by $T(f)=\sum_\chi f_\chi\sigma_\chi$ is a linear isomorphism, which is unitary, commutes with the involutions, preserves the canonical traces, and satisfies
+$$T(f_\chi)T(g_\rho)=\theta(\chi,\rho)T(f_\chi g_\rho)$$
+for $f_\chi\in C(I)_\chi$ and $g_\rho\in C(I)_\rho$. Any linear map $A$ of $C(I)$ commuting with $\Gamma$ corresponds to the map $TAT^{-1}$ of $C(I^\theta)$, having the same spectrum, and for the edge sums, $TdT^{-1}=d$.
+\end{proposition}
+
+\begin{proof}
+A function of the form $f_\chi\sigma_\chi$ is equivariant, and the decomposition of the values of an equivariant function in the Pauli basis shows that $T$ is bijective. Since $tr(\sigma_\chi^*\sigma_\rho)=\delta_{\chi\rho}$, the map $T$ is unitary with respect to the scalar products $\sum_i\overline{g(i)}f(i)$ and $\sum_itr(g(i)^*f(i))$, and it preserves the traces, because the nontrivial Pauli matrices are traceless. The multiplication formula is clear from $\sigma_\chi\sigma_\rho=\theta(\chi,\rho)\sigma_{\chi\rho}$. Finally, a map commuting with $\Gamma$ preserves the spaces $C(I)_\chi$, and an edge sum commutes with the multiplication by $\sigma_\chi$.
+\end{proof}
+
+Thus $C(I^\theta)$ is the algebra $C(I)$, with its multiplication twisted by the cocycle $\theta$. This is exactly the procedure from \cite{bop}, where $M_n(\mathbb C)$ appears as the group algebra of $\mathbb Z_n^2$ twisted by $\theta(g,h)=\omega^{g_2h_1}$, with the difference that here $\Gamma$ is allowed to have fixed points. The point is that the twisted graph is a genuinely new object, because its algebra $C(I^\theta)$ is in general noncommutative, while many of its features are inherited from the classical graph. The program {\tt twist.py}, using the geometry from {\tt solids.py}, builds the twisted spaces of all the solids below, writes $d$ in the multimatrix basis, and checks the axioms in the following result, with the formulas for $A^*$, $A\circ B$, $A^\#$ from \cite{bop}:
+
+\begin{theorem}\label{thm:twist}
+The twist $Y^\theta$ of a usual graph $Y$ invariant under $\Gamma$ is undirected, real, simple, without loops and positively weighted. If $Y$ is connected and regular of valence $q$, then so is $Y^\theta$, and the adjacency matrices of $Y$ and $Y^\theta$ have the same spectrum.
+\end{theorem}
+
+\begin{proof}
+The edge sum is completely positive, being a sum of maps of type $f\to f(j)$, placed at the points $i\sim j$, which are $*$-homomorphisms. For the other properties, consider the unitary $\Theta$ of $C(I)\otimes C(I)$ which multiplies $C(I)_\chi\otimes C(I)_\rho$ by $\theta(\chi,\rho)$. By the above result, the twisted multiplication is $\mu^\theta=T\mu\Theta(T^{-1}\otimes T^{-1})$, and $T$ preserves the scalar products, and so for any maps $A,B$ commuting with $\Gamma$, we have:
+$$TAT^{-1}\circ TBT^{-1}=T\mu\Theta(A\otimes B)\Theta^*\mu^*T^{-1}=T(A\circ B)T^{-1}$$
+
+Here we have used the fact that $A\otimes B$ preserves the spaces $C(I)_\chi\otimes C(I)_\rho$, and so commutes with $\Theta$. Since $T$ also commutes with the involutions, and maps $1,J$ into $1,J$, the relations $d=d^*=d^\#$, $d\circ1=0$ and $d\circ d=d$ transport from $Y$ to $Y^\theta$. Finally, $T$ preserves the spectrum of $d$, its eigenspaces, and the unit, so regularity and connectivity transport too. In particular, any hopping Hamiltonian $F(d)$, with $F$ a polynomial, has the same energy levels before and after twisting.
+\end{proof}
+
+\section{The twisted Platonic solids}
+
+Let us first recall some well-known facts regarding the Platonic solids, from \cite{cox}. Such a solid is determined by the number $p$ of edges of a face, and the number $q$ of edges at a vertex, and the possible values, along with the main invariants, are as follows:
+
+\begin{proposition}\label{prop:solids}
+The Platonic solids, with $v,e,f$ vertices, edges and faces, are as follows,
+$$\begin{array}{|l|c|c|c|c|c|c|}
+\hline
+\text{\rm solid}&p&q&v&e&f&Rot\\
+\hline
+\text{\rm tetrahedron}&3&3&4&6&4&A_4\\
+\hline
+\text{\rm cube}&4&3&8&12&6&S_4\\
+\hline
+\text{\rm octahedron}&3&4&6&12&8&S_4\\
+\hline
+\text{\rm icosahedron}&3&5&12&30&20&A_5\\
+\hline
+\text{\rm dodecahedron}&5&3&20&30&12&A_5\\
+\hline
+\end{array}$$
+with $Rot$ denoting the rotation group. The exchange $p\leftrightarrow q$ is the duality.
+\end{proposition}
+
+\begin{proof}
+Counting incidences gives $qv=2e=pf$, and the Euler formula $v-e+f=2$ gives $1/p+1/q=1/2+1/e$, so $1/p+1/q>1/2$, which leaves the 5 possibilities in the statement. The rotation groups follow from the actions on the 4 vertices of the tetrahedron, the 4 diagonals of the cube, and the 5 cubes inscribed in the dodecahedron.
+\end{proof}
+
+In order to twist a solid, we need a copy of the Klein group inside its rotation group, which, up to a rotation of the solid, can be assumed to be our group $\Gamma$. Thus:
+
+\begin{definition}\label{def:frame}
+A framed Platonic solid is a Platonic solid centered at $0$, which is invariant under the half-turns $R_1,R_2,R_3$. We call $2$ framed solids equivalent when they are related by a rotation normalizing $\Gamma$.
+\end{definition}
+
+The standard framed solids are the tetrahedron formed by the vectors $(\pm1,\pm1,\pm1)$ having an even number of minus signs, the cube formed by all the vectors $(\pm1,\pm1,\pm1)$, the octahedron formed by the vectors $\pm e_i$, the icosahedron formed by the cyclic permutations of $(0,\pm1,\pm\phi)$, with $\phi=(1+\sqrt5)/2$ being the golden ratio, and the dodecahedron dual to it, formed by the vectors $(\pm1,\pm1,\pm1)$, and by the cyclic permutations of $(0,\pm\phi,\pm1/\phi)$. In all cases, the 3 axes of the frame cross the solid in a symmetric way: through the midpoints of opposite edges for the tetrahedron, icosahedron and dodecahedron, through the centers of opposite faces for the cube, and through opposite vertices for the octahedron.
+
+Let us start with the tetrahedron and the cube, where the twisted algebras have nice presentations. Consider the functions $X_i(v)=v_i\sigma_i$, which are equivariant by Proposition \ref{prop:pauli}, because the half-turns change the signs of 2 coordinates. We have:
+
+\begin{proposition}\label{prop:tetcube}
+The twisted tetrahedron and cube are as follows:
+\begin{enumerate}
+\item For the cube, $C(I^\theta)$ is generated by $X_1,X_2,X_3$, which are anticommuting symmetries, so it is the Clifford algebra $Cl_3=M_2(\mathbb C)\oplus M_2(\mathbb C)$. The adjacency is $d=s_1+s_2+s_3$, where $s_i$ is the automorphism changing the sign of $X_i$, and the ordered products of $k$ distinct generators have eigenvalue $3-2k$.
+
+\item For the tetrahedron, which is one of the $2$ blocks of the twisted cube, the relation $X_1X_2X_3=i$ holds, $C(I^\theta)=M_2(\mathbb C)$, and the adjacency is the simplex, $d=J-1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The relations $X_i^2=1$ and $X_iX_j=-X_jX_i$ for $i\neq j$ come from those of the Pauli matrices. The 8 ordered products of distinct generators are, up to phases, of the form $f\sigma_\chi$, with $f$ running over the 8 characters of $\mathbb Z_2^3$, so they form a basis, and $C(I^\theta)=Cl_3$. The neighbors of $v$ are obtained by changing one sign of $v$, and the sign changes commute with $\Gamma$, so they act on $C(I^\theta)$ by automorphisms, with $s_i(X_j)=\pm X_j$, the sign being $-$ precisely for $i=j$. This gives the formula of $d$, and its eigenvalues. For the tetrahedron, we have $v_1v_2v_3=1$, so $X_1X_2X_3=\sigma_1\sigma_2\sigma_3=i$. Since $\Gamma$ acts simply transitively, $C(I^\theta)=M_2(\mathbb C)$, via $f\to f(1,1,1)$, and since the neighbors of $(1,1,1)$ are its images under $R_1,R_2,R_3$, we have $d(a)=\sum_i\sigma_ia\sigma_i=J(a)-a$.
+\end{proof}
+
+Observe that, according to the general theory in \cite{bop}, the subspaces of a finite quantum space are the unions of blocks, and the twisted tetrahedron is indeed a subspace of the twisted cube. On the other hand, a face of the cube, given by an equation $X_i=1$, does not define a subspace, because $X_i=1$ and $X_iX_j=-X_jX_i$ force $X_j=0$, and so $1=X_j^2=0$. As for the octahedron, here the twisting is invisible:
+
+\begin{proposition}\label{prop:octahedron}
+The twisted octahedron is isomorphic to the usual octahedron. More precisely, the values $f(e_i)=s_i+t_i\sigma_i$ produce the $6$ characters $s_i\pm t_i$ of $C(I^\theta)=\mathbb C^6$, and in terms of these characters, the twisted adjacency is the usual adjacency of the octahedron.
+\end{proposition}
+
+\begin{proof}
+Each vertex $e_i$ is fixed by $R_i$, so its orbit is $\{\pm e_i\}$, and $f(e_i)$ must commute with $\sigma_i$, which gives $f(e_i)=s_i+t_i\sigma_i$, and $f(-e_i)=s_i-t_i\sigma_i$. The neighbors of $\pm e_i$ are the vertices $\pm e_j$ with $j\neq i$, so the twisted adjacency maps both characters at $\pm e_i$ into $\sum_{j\neq i}2s_j$, which is the sum of the 4 characters at the vertices $\pm e_j$ with $j\neq i$. But this is exactly the octahedral adjacency, written on the 6 characters.
+\end{proof}
+
+For the icosahedron and dodecahedron, the frame acts freely on the vertices, because the vertex stabilizers in $A_5$ have orders 5 and 3, and we can use the following general formula, with $a_k=f(x_k)$, where $x_k$ are orbit representatives:
+$$(da)_k=\sum_l\sum_{g\in E_{kl}}U_ga_lU_g^*\quad,\quad E_{kl}=\big\{g\in\Gamma\big|x_k\sim gx_l\big\}$$
+
+As an example, for the icosahedron we can use the representatives $A=(0,1,\phi)$, $B=(\phi,0,1)$, $C=(1,\phi,0)$, which are cyclic permutations of each other, and the 5 neighbors of $A$ are $R_3A$, $B$, $R_3B$, $C$, $R_2C$, because these are the vertices whose scalar product with $A$ is $\phi$. Thus $C(I^\theta)=M_2(\mathbb C)^{\oplus3}$, and the twisted adjacency reads:
+$$(da)_A=\sigma_3a_A\sigma_3+a_B+\sigma_3a_B\sigma_3+a_C+\sigma_2a_C\sigma_2$$
+
+The formulas at $B,C$ follow by permuting cyclically the 3 blocks and the 3 Pauli matrices. Now back to the general case, we can list all the framed solids, as follows:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.97]
+\draw[black!30] (0.44,0.65)--(-0.44,-0.65);
+\draw[black!30] (-1.10,0.26)--(1.10,-0.26);
+\draw[black!30] (0.00,-0.96)--(0.00,0.96);
+\draw (-0.31,0.86)--(0.71,-0.26);
+\draw (-0.31,0.86)--(-0.71,-0.62);
+\draw (-0.31,0.86)--(0.31,0.02);
+\draw (0.71,-0.26)--(-0.71,-0.62);
+\draw (0.71,-0.26)--(0.31,0.02);
+\draw (-0.71,-0.62)--(0.31,0.02);
+\fill[qblue] (-0.31,0.86) circle(0.06);
+\fill[qblue] (0.71,-0.26) circle(0.06);
+\fill[qblue] (-0.71,-0.62) circle(0.06);
+\fill[qblue] (0.31,0.02) circle(0.06);
+\node at (0.00,1.45) {tetrahedron};
+\node at (0.00,-1.45) {$M_2$};
+\draw[black!30] (3.84,0.65)--(2.96,-0.65);
+\draw[black!30] (2.30,0.26)--(4.50,-0.26);
+\draw[black!30] (3.40,-0.96)--(3.40,0.96);
+\draw[densely dotted] (3.09,-0.02)--(3.09,0.86);
+\draw[densely dotted] (3.09,-0.02)--(4.11,-0.26);
+\draw[densely dotted] (3.09,-0.02)--(2.69,-0.62);
+\draw (3.09,0.86)--(4.11,0.62);
+\draw (3.09,0.86)--(2.69,0.26);
+\draw (4.11,-0.26)--(4.11,0.62);
+\draw (4.11,-0.26)--(3.71,-0.86);
+\draw (4.11,0.62)--(3.71,0.02);
+\draw (2.69,-0.62)--(2.69,0.26);
+\draw (2.69,-0.62)--(3.71,-0.86);
+\draw (2.69,0.26)--(3.71,0.02);
+\draw (3.71,-0.86)--(3.71,0.02);
+\fill[qblue] (3.09,-0.02) circle(0.045);
+\fill[qgold] (3.09,0.86) circle(0.06);
+\fill[qgold] (4.11,-0.26) circle(0.06);
+\fill[qblue] (4.11,0.62) circle(0.06);
+\fill[qgold] (2.69,-0.62) circle(0.06);
+\fill[qblue] (2.69,0.26) circle(0.06);
+\fill[qblue] (3.71,-0.86) circle(0.06);
+\fill[qgold] (3.71,0.02) circle(0.06);
+\node at (3.40,1.45) {cube};
+\node at (3.40,-1.45) {$M_2\oplus M_2$};
+\draw[black!30] (7.24,0.65)--(6.36,-0.65);
+\draw[black!30] (5.70,0.26)--(7.90,-0.26);
+\draw[black!30] (6.80,-0.96)--(6.80,0.96);
+\draw[densely dotted] (7.15,0.52)--(5.92,0.21);
+\draw[densely dotted] (7.15,0.52)--(6.80,-0.77);
+\draw (7.15,0.52)--(6.80,0.77);
+\draw (7.15,0.52)--(7.68,-0.21);
+\draw[densely dotted] (5.92,0.21)--(6.80,-0.77);
+\draw (5.92,0.21)--(6.80,0.77);
+\draw (5.92,0.21)--(6.45,-0.52);
+\draw (6.80,-0.77)--(7.68,-0.21);
+\draw (6.80,-0.77)--(6.45,-0.52);
+\draw (6.80,0.77)--(7.68,-0.21);
+\draw (6.80,0.77)--(6.45,-0.52);
+\draw (7.68,-0.21)--(6.45,-0.52);
+\fill[qblue] (7.15,0.52) circle(0.06);
+\fill[qgold] (5.92,0.21) circle(0.06);
+\fill[magenta] (6.80,-0.77) circle(0.06);
+\fill[magenta] (6.80,0.77) circle(0.06);
+\fill[qgold] (7.68,-0.21) circle(0.06);
+\fill[qblue] (6.45,-0.52) circle(0.06);
+\node at (6.80,1.45) {octahedron};
+\node at (6.80,-1.45) {$\mathbb C^6$};
+\draw[black!30] (10.64,0.65)--(9.76,-0.65);
+\draw[black!30] (9.10,0.26)--(11.30,-0.26);
+\draw[black!30] (10.20,-0.96)--(10.20,0.96);
+\draw[densely dotted] (10.50,0.04)--(10.50,0.85);
+\draw[densely dotted] (10.50,0.04)--(9.64,0.45);
+\draw[densely dotted] (10.50,0.04)--(11.14,0.10);
+\draw[densely dotted] (10.50,0.04)--(9.74,-0.54);
+\draw[densely dotted] (10.50,0.04)--(10.66,-0.76);
+\draw[densely dotted] (10.50,0.85)--(9.64,0.45);
+\draw (10.50,0.85)--(11.14,0.10);
+\draw (10.50,0.85)--(9.74,0.76);
+\draw (10.50,0.85)--(10.66,0.54);
+\draw[densely dotted] (9.64,0.45)--(9.74,-0.54);
+\draw[densely dotted] (9.64,0.45)--(9.74,0.76);
+\draw[densely dotted] (9.64,0.45)--(9.26,-0.10);
+\draw (11.14,0.10)--(10.66,-0.76);
+\draw (11.14,0.10)--(10.66,0.54);
+\draw (11.14,0.10)--(10.76,-0.45);
+\draw[densely dotted] (9.74,-0.54)--(10.66,-0.76);
+\draw[densely dotted] (9.74,-0.54)--(9.26,-0.10);
+\draw[densely dotted] (9.74,-0.54)--(9.90,-0.85);
+\draw (9.74,0.76)--(10.66,0.54);
+\draw (9.74,0.76)--(9.26,-0.10);
+\draw (9.74,0.76)--(9.90,-0.04);
+\draw (10.66,-0.76)--(10.76,-0.45);
+\draw (10.66,-0.76)--(9.90,-0.85);
+\draw (10.66,0.54)--(10.76,-0.45);
+\draw (10.66,0.54)--(9.90,-0.04);
+\draw (9.26,-0.10)--(9.90,-0.85);
+\draw (9.26,-0.10)--(9.90,-0.04);
+\draw (10.76,-0.45)--(9.90,-0.85);
+\draw (10.76,-0.45)--(9.90,-0.04);
+\draw (9.90,-0.85)--(9.90,-0.04);
+\fill[qblue] (10.50,0.04) circle(0.045);
+\fill[qblue] (10.50,0.85) circle(0.06);
+\fill[qgold] (9.64,0.45) circle(0.045);
+\fill[qgold] (11.14,0.10) circle(0.06);
+\fill[magenta] (9.74,-0.54) circle(0.045);
+\fill[magenta] (9.74,0.76) circle(0.06);
+\fill[magenta] (10.66,-0.76) circle(0.06);
+\fill[magenta] (10.66,0.54) circle(0.06);
+\fill[qgold] (9.26,-0.10) circle(0.06);
+\fill[qgold] (10.76,-0.45) circle(0.06);
+\fill[qblue] (9.90,-0.85) circle(0.06);
+\fill[qblue] (9.90,-0.04) circle(0.06);
+\node at (10.20,1.45) {icosahedron};
+\node at (10.20,-1.45) {$M_2^{\oplus3}$};
+\draw[black!30] (2.14,-2.95)--(1.26,-4.25);
+\draw[black!30] (0.60,-3.34)--(2.80,-3.86);
+\draw[black!30] (1.70,-4.56)--(1.70,-2.64);
+\draw[densely dotted] (1.71,-3.04)--(2.34,-3.19);
+\draw[densely dotted] (1.71,-3.04)--(1.39,-3.62);
+\draw[densely dotted] (1.71,-3.04)--(1.39,-2.74);
+\draw[densely dotted] (2.34,-3.19)--(2.41,-3.86);
+\draw[densely dotted] (2.34,-3.19)--(2.41,-2.98);
+\draw[densely dotted] (1.39,-3.62)--(1.83,-4.13);
+\draw[densely dotted] (1.39,-3.62)--(0.88,-3.68);
+\draw (1.39,-2.74)--(1.83,-2.70);
+\draw (1.39,-2.74)--(0.88,-3.13);
+\draw[densely dotted] (2.41,-3.86)--(1.83,-4.13);
+\draw[densely dotted] (2.41,-3.86)--(2.52,-4.07);
+\draw (2.41,-2.98)--(1.83,-2.70);
+\draw (2.41,-2.98)--(2.52,-3.52);
+\draw[densely dotted] (1.83,-4.13)--(1.57,-4.50);
+\draw (1.83,-2.70)--(1.57,-3.07);
+\draw (0.88,-3.68)--(0.88,-3.13);
+\draw (0.88,-3.68)--(0.99,-4.22);
+\draw (0.88,-3.13)--(0.99,-3.34);
+\draw (2.52,-4.07)--(2.52,-3.52);
+\draw (2.52,-4.07)--(2.01,-4.46);
+\draw (2.52,-3.52)--(2.01,-3.58);
+\draw (1.57,-4.50)--(0.99,-4.22);
+\draw (1.57,-4.50)--(2.01,-4.46);
+\draw (1.57,-3.07)--(0.99,-3.34);
+\draw (1.57,-3.07)--(2.01,-3.58);
+\draw (0.99,-4.22)--(1.06,-4.01);
+\draw (0.99,-3.34)--(1.06,-4.01);
+\draw (2.01,-4.46)--(1.69,-4.16);
+\draw (2.01,-3.58)--(1.69,-4.16);
+\draw (1.06,-4.01)--(1.69,-4.16);
+\fill[qblue] (1.71,-3.04) circle(0.045);
+\fill[qblue] (2.34,-3.19) circle(0.045);
+\fill[qgold] (1.39,-3.62) circle(0.045);
+\fill[magenta] (1.39,-2.74) circle(0.06);
+\fill[magenta] (2.41,-3.86) circle(0.045);
+\fill[qgold] (2.41,-2.98) circle(0.06);
+\fill[black] (1.83,-4.13) circle(0.045);
+\fill[black] (1.83,-2.70) circle(0.06);
+\fill[black!35] (0.88,-3.68) circle(0.06);
+\fill[black!35] (0.88,-3.13) circle(0.06);
+\fill[black!35] (2.52,-4.07) circle(0.06);
+\fill[black!35] (2.52,-3.52) circle(0.06);
+\fill[black] (1.57,-4.50) circle(0.06);
+\fill[black] (1.57,-3.07) circle(0.06);
+\fill[magenta] (0.99,-4.22) circle(0.06);
+\fill[qgold] (0.99,-3.34) circle(0.06);
+\fill[qgold] (2.01,-4.46) circle(0.06);
+\fill[magenta] (2.01,-3.58) circle(0.06);
+\fill[qblue] (1.06,-4.01) circle(0.06);
+\fill[qblue] (1.69,-4.16) circle(0.06);
+\node at (1.70,-2.15) {dodecahedron};
+\node at (1.70,-5.05) {$M_2^{\oplus5}$};
+\draw[black!30] (5.54,-2.95)--(4.66,-4.25);
+\draw[black!30] (4.00,-3.34)--(6.20,-3.86);
+\draw[black!30] (5.10,-4.56)--(5.10,-2.64);
+\draw[densely dotted] (5.39,-3.62)--(5.39,-2.73);
+\draw[densely dotted] (5.39,-3.62)--(5.82,-4.21);
+\draw[densely dotted] (5.39,-3.62)--(4.38,-3.87);
+\draw (5.39,-2.73)--(5.82,-3.33);
+\draw (5.39,-2.73)--(4.38,-2.99);
+\draw (5.82,-4.21)--(5.82,-3.33);
+\draw (5.82,-4.21)--(4.81,-4.47);
+\draw (5.82,-3.33)--(4.81,-3.58);
+\draw (4.38,-3.87)--(4.38,-2.99);
+\draw (4.38,-3.87)--(4.81,-4.47);
+\draw (4.38,-2.99)--(4.81,-3.58);
+\draw (4.81,-4.47)--(4.81,-3.58);
+\fill[qblue] (5.39,-3.62) circle(0.045);
+\fill[qblue] (5.39,-2.73) circle(0.06);
+\fill[qgold] (5.82,-4.21) circle(0.06);
+\fill[qgold] (5.82,-3.33) circle(0.06);
+\fill[qgold] (4.38,-3.87) circle(0.06);
+\fill[qgold] (4.38,-2.99) circle(0.06);
+\fill[qblue] (4.81,-4.47) circle(0.06);
+\fill[qblue] (4.81,-3.58) circle(0.06);
+\node at (5.10,-2.15) {other cube};
+\node at (5.10,-5.05) {$M_2\oplus M_2$};
+\draw[black!30] (8.94,-2.95)--(8.06,-4.25);
+\draw[black!30] (7.40,-3.34)--(9.60,-3.86);
+\draw[black!30] (8.50,-4.56)--(8.50,-2.64);
+\draw[densely dotted] (9.37,-3.38)--(8.13,-3.08);
+\draw[densely dotted] (9.37,-3.38)--(8.50,-4.37);
+\draw (9.37,-3.38)--(8.50,-2.83);
+\draw (9.37,-3.38)--(8.87,-4.12);
+\draw[densely dotted] (8.13,-3.08)--(8.50,-4.37);
+\draw (8.13,-3.08)--(8.50,-2.83);
+\draw (8.13,-3.08)--(7.63,-3.82);
+\draw (8.50,-4.37)--(8.87,-4.12);
+\draw (8.50,-4.37)--(7.63,-3.82);
+\draw (8.50,-2.83)--(8.87,-4.12);
+\draw (8.50,-2.83)--(7.63,-3.82);
+\draw (8.87,-4.12)--(7.63,-3.82);
+\fill[qblue] (9.37,-3.38) circle(0.06);
+\fill[qblue] (8.13,-3.08) circle(0.06);
+\fill[qgold] (8.50,-4.37) circle(0.06);
+\fill[qgold] (8.50,-2.83) circle(0.06);
+\fill[qblue] (8.87,-4.12) circle(0.06);
+\fill[qblue] (7.63,-3.82) circle(0.06);
+\node at (8.50,-2.15) {other octahedron};
+\node at (8.50,-5.05) {$\mathbb C^2\oplus M_2$};
+\end{tikzpicture}
+\caption{The 7 framed Platonic solids, with the axes of the frame in gray, and with the vertices colored according to their orbits under $\Gamma$. The twisted vertex algebras are indicated below the solids, and the drawings are produced by {\tt pictures.py}.}
+\label{fig:placements}
+\end{figure}
+
+\begin{theorem}\label{thm:seven}
+There are exactly $7$ framed Platonic solids, up to equivalence, namely the $5$ standard ones, and $2$ more, a cube and an octahedron. The twisted vertex algebras are
+$$M_2(\mathbb C)\ ,\ M_2(\mathbb C)^{\oplus2}\ ,\ \mathbb C^6\ ,\ M_2(\mathbb C)^{\oplus3}\ ,\ M_2(\mathbb C)^{\oplus5}$$
+for the standard tetrahedron, cube, octahedron, icosahedron and dodecahedron, and $M_2(\mathbb C)^{\oplus2}$ and $\mathbb C^2\oplus M_2(\mathbb C)$ for the other cube and octahedron.
+\end{theorem}
+
+\begin{proof}
+We must count the Klein subgroups of the rotation groups, up to conjugation. In $A_4$ the Klein subgroup is unique, being normal, and in $A_5$ the Klein subgroups are the Sylow 2-subgroups, which are conjugate. In $S_4$ there are 2 classes, namely the normal subgroup formed by the double transpositions, and the conjugates of $\{1,(12),(34),(12)(34)\}$, which contain transpositions. Geometrically, the transpositions of the cube group are the half-turns around the axes through the midpoints of opposite edges, so the other cube has 2 axes through midpoints of edges, and one axis through face centers, and dually for the other octahedron. As for the algebras, we can use Proposition \ref{prop:orbits}. The tetrahedron has one free orbit, the cube has 2 free orbits, distinguished by the product of the signs, and the octahedron has 3 orbits of size 2. The icosahedron and dodecahedron have respectively $12/4=3$ and $20/4=5$ free orbits. For the other cube, with axes $(1,1,0),(-1,1,0),(0,0,1)$, there are no fixed vertices, so 2 free orbits, and for the other octahedron, there is an orbit $\{\pm e_3\}$ of size 2, and a free orbit, formed by the 4 vertices $\pm e_1,\pm e_2$.
+\end{proof}
+
+\section{Quantum symmetry groups}
+
+We discuss now the quantum symmetry groups of the twisted solids. The idea is that these quantum groups are twists of the classical ones, and that the computation of the classical quantum symmetry groups is already known. We first have the following general principle, which is due to Gromada \cite{gr1} in the setting of the Cayley graphs of abelian groups, and which follows from the general twisting theory \cite{doi,scb}, as explained in \cite{bop}:
+
+\begin{proposition}\label{prop:twisting}
+Assume that $\Gamma$ acts on a graph $Y$ by automorphisms, and consider the $2$-cocycle on $C(G^+(Y))$ induced by $\theta$, via the restriction map $C(G^+(Y))\to C(\Gamma)$. Then
+$$G^+(Y^\theta)=G^+(Y)^\theta$$
+with the twisted quantum group $G^+(Y)^\theta$ acting on $Y^\theta$ via the formula $\Phi(Tf)=(T\otimes id)\Phi(f)$.
+\end{proposition}
+
+\begin{proof}
+The algebra $C(I)$ is graded by $\widehat{\Gamma}$, the grading being induced by the coaction of $C(G^+(Y))$, and its twist by $\theta$, which is $C(I^\theta)$ by Proposition \ref{prop:transport}, is a comodule algebra over the twisted Hopf algebra $C(G^+(Y))^\theta$, with the same coaction map. The adjacency matrix being unchanged, this gives an action of $G^+(Y)^\theta$ on $Y^\theta$. Conversely, the same argument applied to the universal action on $Y^\theta$, and to the inverse cocycle, gives an action of $G^+(Y^\theta)^{\bar\theta}$ on $Y$, and the corresponding morphisms are inverse to each other.
+\end{proof}
+
+Before computing the quantum groups, let us find some classical symmetries. Any rotation $g\in SO_3$ lifts to a unitary $W_g\in U_2$, with $W_g(x\cdot\sigma)W_g^*=(gx)\cdot\sigma$, and we have:
+
+\begin{proposition}\label{prop:normalizer}
+If a symmetry $g\in O_3$ of a framed solid normalizes $\Gamma$, then it acts on the twisted solid, as a classical symmetry, via $f\to W_hf(g^{-1}\,\cdot\,)W_h^*$, where $h=\pm g$ is the rotation part of $g$. In particular the central inversion $x\to-x$ acts, whenever the solid is centrally symmetric.
+\end{proposition}
+
+\begin{proof}
+Since $g$ normalizes $\Gamma$, the matrix $W_hU_{g^{-1}kg}W_h^*$ is proportional to $U_k$, for any $k\in\Gamma$, because both implement the half-turn $k$ on the Bloch sphere. Thus the formula in the statement preserves the equivariance condition, and since $g$ maps edges to edges, it commutes with the adjacency.
+\end{proof}
+
+For the tetrahedron and the cube, the Klein group is normal in the rotation group, and so the whole classical symmetry group acts. For the icosahedron, the normalizer of $\Gamma$ in $A_5$ is $A_4$, and we obtain an action of $A_4\times\mathbb Z_2$. We can now state our main result here:
+
+\begin{theorem}\label{thm:sym}
+The quantum symmetry groups of the standard twisted solids are
+$$\begin{array}{|l|c|c|}
+\hline
+\text{\rm solid}&G^+(Y)&G^+(Y^\theta)\\
+\hline
+\text{\rm tetrahedron}&S_4^+&SO_3\\
+\hline
+\text{\rm cube}&O_3^{-1}&O_3\\
+\hline
+\text{\rm octahedron}&H_3^+&H_3^+\\
+\hline
+\text{\rm icosahedron}&A_5\times\mathbb Z_2&A_5^\theta\times\mathbb Z_2\\
+\hline
+\text{\rm dodecahedron}&A_5\times\mathbb Z_2&A_5^\theta\times\mathbb Z_2\\
+\hline
+\end{array}$$
+with $H_3^+$ being the hyperoctahedral quantum group, and $O_3^{-1}$ the twisted orthogonal group.
+\end{theorem}
+
+\begin{proof}
+For the classical solids, the results are those in \cite{bbc,bbi,sch}. Indeed, the tetrahedron is the complete graph $K_4$, with $G^+=S_4^+$, the cube has $G^+=O_3^{-1}$ and the octahedron, which is the complement of 3 disjoint edges, has $G^+=H_3^+$, by \cite{bbc}, and the icosahedron and dodecahedron have no quantum symmetry, by \cite{sch}. In the twisted case, the tetrahedron is the simplex over $M_2$, whose quantum symmetry group is $S_{M_2}^+=SO_3$. For the cube we have $C(I^\theta)=Cl_3$, and $G^+=O_3$, the twist of $O_3^{-1}$, as found by Gromada in \cite{gr1}, in his study of the anticommutative cube. For the octahedron there is nothing to prove, by Proposition \ref{prop:octahedron}. Finally, for the icosahedron and dodecahedron we can use Proposition \ref{prop:twisting}, and since $\Gamma\subset A_5$, the twisting does not affect the central inversion factor $\mathbb Z_2$.
+\end{proof}
+
+Our next task is that of understanding the quantum group $A_5^\theta$. This is a 2-cocycle twist of the group $A_5$, by its Klein subgroup, and the twists of finite groups, which are well-known to be in general not groups, have been studied in a number of papers, starting with \cite{nik}. We refer here to \cite{and} for the general theory, to \cite{gna,nat} for simple examples, in dimension 60 and higher, and to \cite{bna} for the binary polyhedral groups. In our case, we have:
+
+\begin{proposition}\label{prop:a5}
+The quantum group $A_5^\theta$ is non-classical, of order $60$, with
+$$C(A_5^\theta)=\mathbb C^{12}\oplus M_4(\mathbb C)^{\oplus3}$$
+and its classical version is $A_4$. Moreover, $C(A_5^\theta)$ is a simple Hopf algebra.
+\end{proposition}
+
+\begin{proof}
+The twisted product respects the decomposition of $C(A_5)$ over the double cosets $\Gamma g\Gamma$, and is given by $[f][f']=\theta(\chi,\chi')\theta(\rho,\rho')^{-1}[ff']$, for $f,f'$ having left and right $\Gamma$-degrees $(\chi,\rho)$ and $(\chi',\rho')$. The 5 Klein subgroups of $A_5$ intersect trivially, so for $g$ outside the normalizer $A_4$, the double coset $\Gamma g\Gamma$ has 16 elements, all 16 bidegrees appear, and we obtain the twisted group algebra of $\mathbb Z_2^4$ by the cocycle $\theta\otimes\bar{\theta}$, which is nondegenerate, so this is $M_4(\mathbb C)$. There are $48/16=3$ such double cosets. For $g\in A_4$ the double coset is $g\Gamma$, the degrees satisfy $\rho=\chi\circ Ad_g$, and since the commutator form of $\theta$ equals $-1$ on any 2 distinct nontrivial characters, it is invariant under $Ad_g$, and the twisted algebra is commutative. This gives the 12 characters, and the formula of $C(A_5^\theta)$. The rotations in $A_4$ act classically on the twisted icosahedron, by Proposition \ref{prop:normalizer}, and since $A_4$ has no subgroup of index 2, they land in the factor $A_5^\theta$, so the classical version of $A_5^\theta$ is $A_4$. Finally, the simplicity is a result of Nikshych \cite{nik}, valid for all twists of finite simple groups.
+\end{proof}
+
+Observe that $A_5^\theta$ is the twisted version of $A_5\subset SO_3$, appearing as a quantum subgroup of $SO_3^{-1}=S_4^+$, in the classification from \cite{bbi}. In the language of \cite{bop}, the above result has the following consequence, regarding the quantum vertex-transitivity, which shows that our twisted solids are genuinely new quantum spaces:
+
+\begin{theorem}\label{thm:homogeneous}
+The twisted icosahedron and dodecahedron are quantum vertex-transitive, in the sense that $Fix(u)=\mathbb C1$ for their quantum symmetry groups, and even for the action of $A_5^\theta$. However, their vertex spaces are not of the form $G/H$, with $H\subset G$ finite quantum groups.
+\end{theorem}
+
+\begin{proof}
+Classically, $A_5$ acts transitively on the vertices, and the twisting preserves the dimension of the fixed point spaces, because it is implemented by the unitary $T$, which maps $1$ to $1$. Thus $Fix(u)=\mathbb C1$. On the other hand, if we had $C(I^\theta)=C(G/H)\subset C(G)$, the counit of $C(G)$ would restrict to a character of $C(I^\theta)$. But the algebras $M_2(\mathbb C)^{\oplus3}$ and $M_2(\mathbb C)^{\oplus5}$ have no characters, which gives the result.
+\end{proof}
+
+\section{Distances and bipartitions}
+
+In this section we discuss the distance operators of the twisted solids, and the question of distinguishing the 7 framed solids. Let us start with the following definition:
+
+\begin{definition}\label{def:distance}
+The distance operators of a twisted graph $Y^\theta=(I^\theta,d)$ are given by
+$$D_k(f)(i)=\sum_{dist(i,j)=k}f(j)$$
+with $dist$ being the distance in $Y$, so that $D_0=1$ and $D_1=d$.
+\end{definition}
+
+For a classical distance-regular graph, a vertex at distance $k$ from a given vertex has $c_k,a_k,b_k$ neighbors at distance $k-1,k,k+1$ from it, and these numbers, forming the intersection array, determine the distance operators recursively. All Platonic solids are distance-regular, and we have:
+
+\begin{proposition}\label{prop:scheme}
+For any framed Platonic solid, the twisted distance operators satisfy $dD_k=b_{k-1}D_{k-1}+a_kD_k+c_{k+1}D_{k+1}$, with the intersection arrays being
+$$\begin{array}{|l|c|c|}
+\hline
+\text{\rm solid}&b_0,\ldots,b_{\Delta-1}&c_1,\ldots,c_\Delta\\
+\hline
+\text{\rm tetrahedron}&3&1\\
+\hline
+\text{\rm cube}&3,2,1&1,2,3\\
+\hline
+\text{\rm octahedron}&4,1&1,4\\
+\hline
+\text{\rm icosahedron}&5,2,1&1,2,5\\
+\hline
+\text{\rm dodecahedron}&3,2,1,1,1&1,1,1,2,3\\
+\hline
+\end{array}$$
+with $\Delta$ being the diameter, and $a_k=q-b_k-c_k$. Moreover, we have $D_k\circ D_l=\delta_{kl}D_k$ and $D_k=D_k^*=D_k^\#$, the maps $D_k$ are completely positive, and $\sum_kD_k=J$.
+\end{proposition}
+
+\begin{proof}
+The recurrence and the intersection arrays are classical, and follow by counting, from the shells around a vertex, which have respectively sizes $(1,3)$, $(1,3,3,1)$, $(1,4,1)$, $(1,5,5,1)$, $(1,3,6,6,3,1)$. These formulas, and the formulas $D_k\circ D_l=\delta_{kl}D_k$, $D_k=D_k^*=D_k^\#$, $\sum_kD_k=J$, which hold in the classical case, transport to the twisted case, as in the proof of Theorem \ref{thm:twist}. As for the complete positivity, $D_k$ is a sum of evaluations over a shell.
+\end{proof}
+
+Thus, the twisted distance operators span an algebra which is closed under the 4 basic operations, with each $D_k$ being a polynomial in $d$, and they form a quantum association scheme, in the sense of Gromada \cite{gr2}. Let us discuss now the question of distinguishing the framed solids. The twisted adjacency has the same spectrum as the classical one, so we need finer invariants. A first such invariant comes from the restrictions $d_\chi$ of the adjacency to the character spaces $C(I)_\chi$, which correspond to the spaces $C(I)_\chi\sigma_\chi$ of the twisted algebra. Geometrically, we have:
+
+\begin{proposition}\label{prop:axes}
+For a framed Platonic solid, the following are equivalent:
+\begin{enumerate}
+\item The solid is one of the $5$ standard ones.
+
+\item The $3$ axes of the frame are of the same type, all passing through vertices, or all through midpoints of edges, or all through centers of faces.
+
+\item There is a rotation of the solid permuting cyclically the $3$ axes of the frame.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the standard solids, the cyclic permutation of coordinates is a symmetry, and we have seen in section 3 that the axes are all of the same type. For the other cube and octahedron, the axes are of 2 different types, and a rotation of the solid cannot map an axis through edges to an axis through faces or vertices.
+\end{proof}
+
+In terms of spectra, we have the following result, which shows that the standard solids are precisely those for which the frame does not distinguish between its 3 axes:
+
+\begin{theorem}\label{thm:characters}
+A framed Platonic solid is standard if and only if the restrictions $d_\chi$ of its adjacency to the $3$ nontrivial character spaces are isospectral, with multiplicities.
+\end{theorem}
+
+\begin{proof}
+For the standard solids, the cyclic rotation normalizes $\Gamma$, permutes cyclically its 3 nontrivial characters, and commutes with $d$, so the restrictions $d_\chi$ are conjugate. For the other octahedron, the free orbit contributes one dimension to each character space, while the orbit $\{\pm e_3\}$ contributes 2 dimensions, to the trivial character and to the character trivial on $R_3$, so the dimensions are $1,1,2$. For the other cube, all 3 dimensions are 2, and the traces of the restrictions can be computed via $Tr(d_\chi)=\frac{1}{4}\sum_g\chi(g)N_g$, where $N_g$ is the number of vertices adjacent to their image under $g$. We have $N_1=N_{R_3}=0$, and $N_{R_1}=N_{R_2}=4$, because the half-turns around the edge axes map 4 vertices to neighbors, and this gives traces $0,0,-2$.
+\end{proof}
+
+The program {\tt twist.py} computes these restrictions, and confirms the above result. Let us discuss now the bipartitions, in the sense of section 1. Classically, among our solids only the cube is bipartite, because the other ones have odd faces. In the twisted case, the 2 framed cubes have the same algebra $M_2(\mathbb C)\oplus M_2(\mathbb C)$, and the same spectrum, but they have different bipartitions, and dually, the same happens for the face graphs of the 2 octahedra. The bipartitions of the twisted cubes are as follows:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \x in {0,1} \foreach \y in {0,1} {\fill[qgold] (0.6*\x,0.6*\y) circle(0.09); \fill[qblue] (1.8+0.6*\x,0.6*\y) circle(0.09);}
+\draw[qgold] (-0.2,-0.2) rectangle (0.8,0.8); \draw[qblue] (1.6,-0.2) rectangle (2.6,0.8);
+\node at (1.2,-0.8) {standard cube};
+\fill[qgold] (6,0.6) circle(0.09); \fill[qblue] (6.6,0.6) circle(0.09); \fill[qblue] (6,0) circle(0.09); \fill[qblue] (6.6,0) circle(0.09);
+\fill[qblue] (7.8,0.6) circle(0.09); \fill[qblue] (8.4,0.6) circle(0.09); \fill[qblue] (7.8,0) circle(0.09); \fill[qgold] (8.4,0) circle(0.09);
+\draw[black!40] (5.8,-0.2) rectangle (6.8,0.8); \draw[black!40] (7.6,-0.2) rectangle (8.6,0.8);
+\node at (7.2,-0.8) {other cube};
+\end{tikzpicture}
+\caption{The bipartitions of the 2 twisted cubes, with the projection $p$ in gold. For the standard cube, $p$ is the unit of one block, while for the other cube, $p=((1+\sigma_3)/2,(1-\sigma_3)/2)$ selects a rank one projection in each block.}
+\label{fig:bipartitions}
+\end{figure}
+
+\begin{theorem}\label{thm:cubes}
+The $2$ twisted cubes are bipartite, with unique bipartitions. For the standard cube the bipartition is central, $p=(1,0)$, while for the other cube, with orbit representatives $(1,1,1)$ and $(1,-1,1)$, and Pauli matrices adapted to its frame, it is given by $p=((1+\sigma_3)/2,(1-\sigma_3)/2)$, which is not central. The other $5$ framed solids are not bipartite.
+\end{theorem}
+
+\begin{proof}
+The function $\varepsilon(v)=v_1v_2v_3$ on the cube satisfies $d\varepsilon=-3\varepsilon$, and so, by Theorem \ref{thm:bipartite}, the symmetry of the bipartition is $s=T(\varepsilon)$. In the standard frame $\varepsilon$ is invariant under $\Gamma$, so $s=\varepsilon$, which is constant on the 2 free orbits, and this gives $p=(1,0)$. In the other frame, the 2 half-turns around the edge axes change the sign of $\varepsilon$, while the half-turn around the face axis preserves it, so $\varepsilon$ has the character corresponding to $\sigma_3$, and $s=\varepsilon\sigma_3$, which gives the formula of $p$. Since the bipartition is unique, there is no central one. The other solids have odd faces, so $-q$ is not an eigenvalue of the classical adjacency, and by Theorem \ref{thm:twist} the same holds after twisting.
+\end{proof}
+
+\section{Metrics on state spaces}
+
+We discuss now the metric aspects of the twisted solids. The edge sums act linearly on $C(I^\theta)$, but the edges also give a natural seminorm, measuring the variation of the observables along the edges, and from it, a metric on all the states, as follows:
+
+\begin{definition}\label{def:metric}
+For a twisted graph $Y^\theta$, with $Y$ connected, and a self-adjoint $f\in C(I^\theta)$, we set
+$$\|f\|_{Lip}=\max_{i\sim j}\|f(i)-f(j)\|$$
+and we define the distance between $2$ states $\omega,\eta$ of $C(I^\theta)$ by $\delta(\omega,\eta)=\sup\{\omega(f)-\eta(f)\}$, the supremum being over the self-adjoint elements $f$ with $\|f\|_{Lip}\leq1$. A state is called diametral when it belongs to a pair of states at distance equal to the diameter.
+\end{definition}
+
+This is the metric construction of Connes \cite{co1} and Rieffel \cite{ri1,ri2}, for the following natural spectral triple, which has the edges as building blocks:
+
+\begin{proposition}\label{prop:triple}
+The seminorm $\|f\|_{Lip}$ vanishes exactly on the scalars, and it is the commutator norm $\|[D,\pi(f)]\|$ for the representation $\pi(f)=\oplus_{i\sim j}diag(f(i),f(j))$ on $H=\oplus_{i\sim j}(\mathbb C^2\oplus\mathbb C^2)$, the sum being over the edges, with $D$ exchanging the $2$ summands. The distance $\delta$ is a metric on the state space, inducing its usual topology, which in the classical case gives the graph distance on the points.
+\end{proposition}
+
+\begin{proof}
+If $\|f\|_{Lip}=0$ then $f$ is constant, by connectivity, and its value commutes with $\sigma_1,\sigma_2,\sigma_3$, so it is a scalar. The commutator $[D,\pi(f)]$ has as off-diagonal entries the differences $\pm(f(i)-f(j))$, which gives the formula of its norm. Thus $\|f\|_{Lip}$ is a norm on the finite dimensional real space of self-adjoint elements modulo scalars, and $\delta$ is the dual norm, applied to differences of states. Classically, the functions with $\|f\|_{Lip}\leq1$ are the $1$-Lipschitz functions for the graph distance, so $\delta(i,j)=dist(i,j)$.
+\end{proof}
+
+Let us write the self-adjoint elements as $f(i)=s_i+v_i\cdot\sigma$, with $s_i\in\mathbb R$ and $v_i\in\mathbb R^3$, and recall that $\|f(i)-f(j)\|=|s_i-s_j|+|v_i-v_j|$. The pure states of $C(I^\theta)$ are the pure states of its blocks, and so, in the case of a free orbit with representative $i$, they are given by $f\to s_i+u\cdot v_i$, with $u$ being a unit vector, which we call the Bloch vector of the state, at the point $i$. Our main tool will be:
+
+\begin{lemma}\label{lem:paths}
+If $\|f\|_{Lip}\leq1$, then for any vertices $i,j$ and any $g\in\Gamma$ we have
+$$|s_i-s_j|+|v_i-gv_j|\leq dist(i,gj)$$
+and in particular $2|P_kv_i|\leq dist(i,R_ki)$, with $P_k$ being the projection onto $e_k^\perp$. Also, for any $a,b\in\mathbb R^3$ we have $\sum_{g\in\Gamma}|a-gb|^2=4|a|^2+4|b|^2$, and for any $h\in\Gamma$ we have $\sum_{g\neq h}|a-gb|^2\geq(|a|+|b|)^2$.
+\end{lemma}
+
+\begin{proof}
+Since $f(gj)=s_j+(gv_j)\cdot\sigma$, the first inequality follows from the triangle inequality, along a path from $i$ to $gj$. With $j=i$ and $g=R_k$ we have $v_i-R_kv_i=2P_kv_i$, which gives the second inequality. For the identities, we use $\sum_{g\in\Gamma}g=0$, which gives the first one, and $\sum_{g\neq h}g=-h$, which gives $\sum_{g\neq h}|a-gb|^2=3|a|^2+3|b|^2+2a\cdot hb\geq3|a|^2+3|b|^2-2|a||b|$, and this is $\geq(|a|+|b|)^2$.
+\end{proof}
+
+We will also need the following simple fact, coming from convexity, which allows us to restrict the attention to the pure states:
+
+\begin{proposition}\label{prop:pure}
+The diameter of the state space is attained on pairs of pure states. If each pure state belonging to a diametral pair of pure states has a unique such partner, then all diametral states are pure.
+\end{proposition}
+
+\begin{proof}
+If $\omega=\sum_i\lambda_i\omega_i$ and $\eta=\sum_j\mu_j\eta_j$, with $\omega_i,\eta_j$ pure, then $\delta(\omega,\eta)\leq\sum_{ij}\lambda_i\mu_j\delta(\omega_i,\eta_j)$, by definition of $\delta$. Thus if $\omega,\eta$ are diametral, so are all the pairs $\omega_i,\eta_j$, and if partners are unique, all the $\eta_j$ are equal, and so are all the $\omega_i$.
+\end{proof}
+
+Let us start with the tetrahedron. Here $C(I^\theta)=M_2(\mathbb C)$, via $f\to f(1,1,1)$, and the states are given by the Bloch ball. The metric on the Bloch sphere produces a cube, and 2 regular tetrahedra, as in Figure \ref{fig:bloch}:
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[black!40] (0,0) circle(1.60);
+\draw[black!25] (-0.59,-0.88)--(-0.40,-0.91)--(-0.19,-0.94)--(0.02,-0.94)--(0.23,-0.93)--(0.43,-0.91)--(0.63,-0.87)--(0.82,-0.81)--(0.99,-0.74)--(1.15,-0.66)--(1.28,-0.57)--(1.40,-0.46)--(1.49,-0.35)--(1.55,-0.23)--(1.59,-0.11)--(1.60,0.01)--(1.58,0.13)--(1.54,0.26)--(1.47,0.37)--(1.38,0.48)--(1.26,0.58)--(1.12,0.68)--(0.96,0.76)--(0.78,0.82)--(0.59,0.88)--(0.40,0.91)--(0.19,0.94)--(-0.02,0.94)--(-0.23,0.93)--(-0.43,0.91)--(-0.63,0.87)--(-0.82,0.81)--(-0.99,0.74)--(-1.15,0.66)--(-1.28,0.57)--(-1.40,0.46)--(-1.49,0.35)--(-1.55,0.23)--(-1.59,0.11)--(-1.60,-0.01)--(-1.58,-0.13)--(-1.54,-0.26)--(-1.47,-0.37)--(-1.38,-0.48)--(-1.26,-0.58)--(-1.12,-0.68)--(-0.96,-0.76)--(-0.78,-0.82)--(-0.59,-0.88);
+\draw (0.51,0.04)--(0.51,-1.45);
+\draw (0.51,0.04)--(-1.20,0.44);
+\draw (0.51,0.04)--(1.20,1.05);
+\draw (0.51,-1.45)--(-1.20,-1.05);
+\draw[densely dotted] (0.51,-1.45)--(1.20,-0.44);
+\draw (-1.20,0.44)--(-1.20,-1.05);
+\draw (-1.20,0.44)--(-0.51,1.45);
+\draw[densely dotted] (-1.20,-1.05)--(-0.51,-0.04);
+\draw[densely dotted] (1.20,1.05)--(1.20,-0.44);
+\draw[densely dotted] (1.20,1.05)--(-0.51,1.45);
+\draw[densely dotted] (1.20,-0.44)--(-0.51,-0.04);
+\draw[densely dotted] (-0.51,1.45)--(-0.51,-0.04);
+\fill[qblue] (0.51,0.04) circle(0.07);
+\fill[qgold] (0.51,-1.45) circle(0.07);
+\fill[qgold] (-1.20,0.44) circle(0.07);
+\fill[qblue] (-1.20,-1.05) circle(0.07);
+\fill[qgold] (1.20,1.05) circle(0.07);
+\fill[qblue] (1.20,-0.44) circle(0.07);
+\fill[qblue] (-0.51,1.45) circle(0.07);
+\fill[qgold] (-0.51,-0.04) circle(0.07);
+\end{tikzpicture}
+\caption{The $8$ diametral states of the twisted tetrahedron, on the Bloch sphere. Their nearest neighbor graph is a cube, and the $2$ parity classes, in blue and gold, are regular tetrahedra.}
+\label{fig:bloch}
+\end{figure}
+
+More precisely, we have the following result:
+
+\begin{theorem}\label{thm:tetrahedron}
+For the twisted tetrahedron we have, with $a=s+x\cdot\sigma$,
+$$\|a\|_{Lip}=2\max\left(\sqrt{x_1^2+x_2^2},\sqrt{x_2^2+x_3^2},\sqrt{x_3^2+x_1^2}\right)$$
+so the unit ball, modulo scalars, is an intersection of $3$ cylinders. The diameter is $\sqrt{3/2}$, there are $8$ diametral states, with Bloch vectors $(\pm1,\pm1,\pm1)/\sqrt3$, each having as unique partner its antipode, and the distances between them, according to the number of sign changes, are
+$$\frac{1}{\sqrt3}\quad,\quad\sqrt{\frac{2}{3}}\quad,\quad\sqrt{\frac{3}{2}}$$
+so the nearest neighbor graph is a cube, whose $2$ parity classes are regular tetrahedra.
+\end{theorem}
+
+\begin{proof}
+The 6 edges are the images under $\Gamma$ of the 3 edges joining $(1,1,1)$ to its images under $R_1,R_2,R_3$, so $\|a\|_{Lip}=\max_k2|P_kx|$, which gives the formula. Thus the projection of the unit ball on the vector part is the set $K$ given by $x_i^2+x_j^2\leq1/4$, for any $i\neq j$, and the distance between the states with Bloch vectors $u,w$ is the support function of $K$ in the direction $u-w$. Adding the 3 inequalities gives $|x|^2\leq3/8$, with equality when $x_i^2=1/8$ for any $i$, and since the distance is at most $|u-w||x|\leq2|x|$, we obtain the diameter, the diametral states, and their partners. Changing one sign of $u$ gives $u-w=2e_i/\sqrt3$, and the maximum of $x_i$ on $K$ is $1/2$, which gives $1/\sqrt3$. Changing 2 signs gives $u-w=2(\pm e_i\pm e_j)/\sqrt3$, and the maximum of $\pm x_i\pm x_j$ on the disk $x_i^2+x_j^2\leq1/4$ is $1/\sqrt2$, which gives $\sqrt{2/3}$. Changing 3 signs gives the antipode, and we are done.
+\end{proof}
+
+
+Observe that, while the Bloch vectors $(\pm1,\pm1,\pm1)/\sqrt3$ are just the vertices of the cube, the point is that the metric $\delta$ is not the Euclidean one, and that it is this metric which produces the cube structure. Regarding now the octahedron, here the twisted algebra is commutative, but the twisted metric is not the graph distance:
+
+\begin{theorem}\label{thm:octahedron}
+The twisted octahedron has diameter $2$, and its diametral states are its $6$ pure states, the partner of each of them being the other state at the same pair of vertices. The distances between the pure states are the Euclidean ones between the vectors $\pm e_i$, namely $2$ on the same axis, and $\sqrt2$ otherwise.
+\end{theorem}
+
+\begin{proof}
+With $f(e_i)=s_i+t_i\sigma_i$ as in Proposition \ref{prop:octahedron}, the vector parts at 2 neighbors $e_i,e_j$ are orthogonal, so $\|f\|_{Lip}=\max_{i\neq j}(|s_i-s_j|+\sqrt{t_i^2+t_j^2})$, and the pure states are $f\to s_i\pm t_i$. On the same axis the difference is $2|t_i|\leq2$, with equality for $t_i=1$, and all other parameters $0$. On different axes the difference is at most $|s_i-s_j|+|t_i|+|t_j|\leq\sqrt2$, with equality for $s=0$ and $t_i,t_j=\pm1/\sqrt2$, with suitable signs, and $t_k=0$. Finally, Proposition \ref{prop:pure} shows that all diametral states are pure.
+\end{proof}
+
+\section{Diameters of larger solids}
+
+We discuss now the cube, the icosahedron and the dodecahedron. For the cube we use the orbit representatives $(1,1,1)$ and $(-1,-1,-1)$, which we call $+$ and $-$, and whose neighbors are the images of each other under $R_1,R_2,R_3$. We have the following result:
+
+\begin{theorem}\label{thm:cube}
+The twisted cube has diameter $3/\sqrt2$, and $16$ diametral states, with Bloch vectors $(\pm1,\pm1,\pm1)/\sqrt3$ at both representatives, each having as unique partner its antipode. Moreover, any pure states with Bloch vectors $u$ at $+$ and $w$ at $-$ are at distance $\geq1$, with equality precisely when $w=R_ku$ for some $k$, and on the diametral states, these pairs form $2$ disjoint cubes.
+\end{theorem}
+
+\begin{proof}
+The edges are the images under $\Gamma$ of the 3 edges joining $+$ to the points $R_k(-)$, so $\|f\|_{Lip}=|s_+-s_-|+\max_k|v_+-R_kv_-|$. Within a block, by Lemma \ref{lem:paths}, with $t=|s_+-s_-|$, we have:
+$$3|v_-+v_+/3|^2+\frac{8}{3}|v_+|^2=\sum_k|v_+-R_kv_-|^2\leq3(1-t)^2\leq3$$
+
+Thus $|v_+|\leq3/(2\sqrt2)$, and the same holds for $v_-$, with equality when $v_-=-v_+/3$ and $|v_++R_kv_+/3|=1$ for any $k$, which forces all $(v_+)_k^2$ to be equal to $3/8$. Conversely, these values, with $s=0$, satisfy $\|f\|_{Lip}=1$. Between the blocks, Lemma \ref{lem:paths} gives a distance at most $t+|v_+|+|v_-|\leq t+\sqrt3(1-t)\leq\sqrt3$, which is smaller than $3/\sqrt2$, and Proposition \ref{prop:pure} applies. For the last assertion, the central projection of the first block shows that the distance is $\geq1$, with equality when $u\cdot x-w\cdot y\leq\max_k|x-R_ky|$ for any $x,y$, which means that $(u,-w)$ belongs to the convex hull of the vectors $(z,-R_kz)$ with $|z|\leq1$. By strict convexity of the unit ball, this forces $z=u$, then $w=R_ku$. On the vectors $(\pm1,\pm1,\pm1)/\sqrt3$, the matrices $R_k$ change 2 signs, so each parity class gives a cube, namely $K_{4,4}$ minus a perfect matching.
+\end{proof}
+
+For the icosahedron, we use the representatives $A=(0,1,\phi)$, $B=(\phi,0,1)$, $C=(1,\phi,0)$ from section 3. The images of $A$ under $R_1,R_2,R_3$ are at distance $3,2,1$ from $A$, and the images of $B$ and $C$ under $\Gamma$ are at distance $1,1,2,2$ from $A$. We have the following result, which shows that the icosahedral structure can be recovered from the twisted metric, with 2 different edge lengths:
+
+\begin{theorem}\label{thm:icosahedron}
+The twisted icosahedron has diameter $\sqrt5$, and $12$ diametral states, with Bloch vectors $(0,\pm1,\pm2)/\sqrt5$ at $A$, and their cyclic permutations at $B,C$, each having as unique partner its antipode. The distances from a diametral state to the other $11$ are
+$$\begin{array}{|l|c|c|c|c|c|}
+\hline
+\text{\rm distance}&\frac{1}{\sqrt5}&\frac{\sqrt3}{2}+\frac{3}{2\sqrt5}&\frac{4}{\sqrt5}&\frac{\sqrt3}{2}+\frac{5}{2\sqrt5}&\sqrt5\\
+\hline
+\text{\rm multiplicity}&1&4&1&4&1\\
+\hline
+\end{array}$$
+and the graph joining each state to its $5$ nearest neighbors is an icosahedron, with $6$ short edges, which are those crossed by the axes of the frame, and $24$ long edges.
+\end{theorem}
+
+\begin{proof}
+Write $v_A=(a_1,a_2,a_3)$. Lemma \ref{lem:paths} gives $a_2^2+a_3^2\leq9/4$, $a_1^2+a_3^2\leq1$, $a_1^2+a_2^2\leq1/4$, and so $|v_A|^2\leq5/4-a_1^2$, with equality when $a_1=0$, $a_2^2=1/4$, $a_3^2=1$. Conversely, the values $s=0$ and $v_A=(0,1/2,1)$, $v_B=(0,0,1/2)$, $v_C=(0,1/2,0)$ satisfy $\|f\|_{Lip}=1$, as one can check on the 5 edges at $A$ and their cyclic versions, and applying $\Gamma$ gives the other signs. Thus the projection of the unit ball onto the coordinates $(a_2,a_3)$ is the rectangle $[-1/2,1/2]\times[-1,1]$, and the support function of this rectangle gives the 3 distances $1/\sqrt5,4/\sqrt5,\sqrt5$ within each block.
+
+Between the blocks $A,B$, Lemma \ref{lem:paths} gives, with $t=|s_A-s_B|$, the bound $t+|v_A|+|v_B|\leq t+\sqrt{(1-t)^2+(2-t)^2}$, which is a convex function of $t$, equal to $\sqrt5$ at $t=0$ and to $2$ at $t=1$. Equality at $t=0$ would force $|v_A|=|v_B|=\sqrt5/2$, and so $v_A=(0,\pm1/2,\pm1)$, $v_B=(\pm1,0,\pm1/2)$, along with $|v_A-gv_B|=dist(A,gB)$ for any $g$, which is impossible, because $|v_A-gv_B|^2\in\{3/2,7/2\}$. Thus the cross distances are $<\sqrt5$, and Proposition \ref{prop:pure} applies.
+
+For the cross distances, by symmetry we can assume that the states are $u=(0,1,2)/\sqrt5$ at $A$ and $w=(\pm2,0,\varepsilon)/\sqrt5$ at $B$. The 2 edges between $A$ and $B$, averaged, give $|P_3v_A|^2+|P_3v_B|^2+(a_3-b_3)^2\leq(1-t)^2$, and by Cauchy-Schwarz the difference of the 2 states is at most
+$$t+\sqrt{(1-t)^2-h^2}+\frac{2a_3-\varepsilon b_3}{\sqrt5}\leq\sqrt{1-h^2}+\frac{2a_3-\varepsilon b_3}{\sqrt5}$$
+where $h=a_3-b_3$, the inequality coming from the fact that the left term decreases with $t$. The right term is a concave function of $(a_3,b_3)$, and since $a_3\leq1$ and $b_3\leq1/2$, with both partial derivatives being positive at $(1,1/2)$, its maximum is attained there, and equals $\sqrt3/2+(4-\varepsilon)/(2\sqrt5)$. Conversely, with $k=\sqrt{3/20}$, the values $s=0$ and $v_A=(0,k,1)$, $v_B=(\mp2k,0,1/2)$, $v_C=(0,k,0)$ satisfy $\|f\|_{Lip}=1$, and give these values. Finally, by mapping the state $(0,s_1,2s_2)/\sqrt5$ at $A$ to the vertex $(0,s_1,s_2\phi)$, and cyclically, the nearest neighbors become the neighbors in the icosahedron, with the weak sign changes producing the 6 edges crossed by the axes.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[black!30] (0.82,1.21)--(-0.82,-1.21);
+\draw[black!30] (-2.05,0.48)--(2.05,-0.48);
+\draw[black!30] (0.00,-1.78)--(0.00,1.78);
+\draw[thick,magenta,densely dotted] (0.54,0.07)--(0.54,1.51);
+\draw[densely dotted] (0.54,0.07)--(-1.01,0.81);
+\draw[densely dotted] (0.54,0.07)--(1.67,0.17);
+\draw[densely dotted] (0.54,0.07)--(-0.83,-0.97);
+\draw[densely dotted] (0.54,0.07)--(0.83,-1.36);
+\draw[densely dotted] (0.54,1.51)--(-1.01,0.81);
+\draw (0.54,1.51)--(1.67,0.17);
+\draw (0.54,1.51)--(-0.83,1.36);
+\draw (0.54,1.51)--(0.83,0.97);
+\draw[densely dotted] (-1.01,0.81)--(-0.83,-0.97);
+\draw[densely dotted] (-1.01,0.81)--(-0.83,1.36);
+\draw[thick,magenta,densely dotted] (-1.01,0.81)--(-1.67,-0.17);
+\draw (1.67,0.17)--(0.83,-1.36);
+\draw (1.67,0.17)--(0.83,0.97);
+\draw[thick,magenta] (1.67,0.17)--(1.01,-0.81);
+\draw[thick,magenta,densely dotted] (-0.83,-0.97)--(0.83,-1.36);
+\draw[densely dotted] (-0.83,-0.97)--(-1.67,-0.17);
+\draw[densely dotted] (-0.83,-0.97)--(-0.54,-1.51);
+\draw[thick,magenta] (-0.83,1.36)--(0.83,0.97);
+\draw (-0.83,1.36)--(-1.67,-0.17);
+\draw (-0.83,1.36)--(-0.54,-0.07);
+\draw (0.83,-1.36)--(1.01,-0.81);
+\draw (0.83,-1.36)--(-0.54,-1.51);
+\draw (0.83,0.97)--(1.01,-0.81);
+\draw (0.83,0.97)--(-0.54,-0.07);
+\draw (-1.67,-0.17)--(-0.54,-1.51);
+\draw (-1.67,-0.17)--(-0.54,-0.07);
+\draw (1.01,-0.81)--(-0.54,-1.51);
+\draw (1.01,-0.81)--(-0.54,-0.07);
+\draw[thick,magenta] (-0.54,-1.51)--(-0.54,-0.07);
+\fill (0.54,0.07) circle(0.045);
+\fill (0.54,1.51) circle(0.06);
+\fill (-1.01,0.81) circle(0.045);
+\fill (1.67,0.17) circle(0.06);
+\fill (-0.83,-0.97) circle(0.045);
+\fill (-0.83,1.36) circle(0.06);
+\fill (0.83,-1.36) circle(0.06);
+\fill (0.83,0.97) circle(0.06);
+\fill (-1.67,-0.17) circle(0.06);
+\fill (1.01,-0.81) circle(0.06);
+\fill (-0.54,-1.51) circle(0.06);
+\fill (-0.54,-0.07) circle(0.06);
+\end{tikzpicture}
+\caption{The icosahedron recovered from the twisted metric. The $6$ short edges, in magenta, of length $1/\sqrt5$, are those crossed by the axes of the frame, and the $24$ other edges have length $\sqrt3/2+3/(2\sqrt5)$.}
+\label{fig:icosahedron}
+\end{figure}
+
+For the dodecahedron, we use the 3 orbit representatives $P_1=(\phi,1/\phi,0)$, $P_2=(0,\phi,1/\phi)$, $P_3=(1/\phi,0,\phi)$, and the 2 representatives $(1,1,1)$ and $(1,1,-1)$ for the orbits of the cube vertices. The images of $P_1$ under $R_1,R_2,R_3$ are at distance $1,4,5$ from $P_1$, and those of $(1,1,1)$ are all at distance 3. As for the distances from a representative to the orbit of another one, these are $1,2,3,4$ or $2,2,3,3$ or $2,2,2,5$. The program {\tt metrics.py}, which computes all our distances numerically, by solving the corresponding convex optimization problems, finds that the 12 diametral states below are at distances close to 3.10 and 3.34 from the 8 states in the other blocks, and that joining each of them to its 5 nearest neighbors produces again an icosahedron. As for the exact results, we have:
+
+\begin{theorem}\label{thm:dodecahedron}
+The twisted dodecahedron has diameter $\sqrt{17}$, and $12$ diametral states, with Bloch vectors $(\pm4,\pm1,0)/\sqrt{17}$ at $P_1$, and their cyclic permutations at $P_2,P_3$, each having as unique partner its antipode. Within each block, the distances between these states are $1/\sqrt{17}$, $16/\sqrt{17}$, $\sqrt{17}$.
+\end{theorem}
+
+\begin{proof}
+At $P_1$, Lemma \ref{lem:paths} gives $v_2^2+v_3^2\leq1/4$, $v_1^2+v_3^2\leq4$, $v_1^2+v_2^2\leq25/4$, and so $|v_{P_1}|^2\leq17/4-v_3^2$, with equality when $v_3=0$, $v_1^2=4$, $v_2^2=1/4$. At the cube vertices, the same method gives $|v|^2\leq27/8$, which is smaller. Conversely, the values $s=0$ and $v_{P_1}=(2,1/2,0)$, $v_{P_2}=(0,1/2,0)$, $v_{P_3}=(1/2,0,0)$, and $v=(1,1/2,0)$ at both cube representatives, satisfy $\|f\|_{Lip}=1$. Thus the projection of the unit ball onto $(v_1,v_2)$ is the rectangle $[-2,2]\times[-1/2,1/2]$, which gives the distances within the blocks. Between the blocks, with $t=|s_i-s_j|$, Lemma \ref{lem:paths} gives the bounds $t+\sqrt{\sum_g(l_g-t)^2/2}$ and $t+\sqrt{\sum_{g\neq h}(l_g-t)^2}$, where $l_g$ are the distances from one representative to the images of the other one, and $h$ corresponds to the largest $l_g$. These are convex in $t$, so we can check them at the endpoints, and for the distances $1,2,3,4$ and $2,2,2,5$ the second bound gives $\sqrt{14}$ and $\sqrt{12}$, while for $2,2,3,3$ the first bound gives $\sqrt{13}$, all smaller than $\sqrt{17}$.
+\end{proof}
+
+\section{Edges, faces and incidence}
+
+A Platonic solid has 3 types of cells, namely vertices, edges and faces, and the frame $\Gamma$ acts on all of them. Thus, we can twist all the cells, and the incidence relations between them give linear maps between the corresponding algebras. Let us start with:
+
+\begin{definition}\label{def:cells}
+Given a framed Platonic solid, we denote by $I_0,I_1,I_2$ its sets of vertices, edges and faces, by $V_j=I_j^\theta$ the corresponding twisted spaces, by $n_j=|I_j|$ the numbers of cells, and by $c_j$ the number of characters of $C(V_j)$.
+\end{definition}
+
+The half-turn axes cross the sphere in 6 points $\pm e_1,\pm e_2,\pm e_3$, that we call poles, and the position of the poles with respect to the cells governs the structure of the cell algebras, as follows:
+
+\begin{theorem}\label{thm:cells}
+For any framed Platonic solid, we have
+$$C(V_j)=\mathbb C^{c_j}\oplus M_2(\mathbb C)^{\oplus(n_j-c_j)/4}$$
+with $c_j$ being the number of poles lying inside the open $j$-cells, after projecting the solid radially onto the sphere, and so $c_0+c_1+c_2=6$. The alternating sums of the dimensions and of the numbers of blocks are $2$ and $5-3c_1/2$, and the values of $c_j$ are as follows:
+$$\begin{array}{|l|c|c|c|c|}
+\hline
+\text{\rm solid}&c_0&c_1&c_2&5-3c_1/2\\
+\hline
+\text{\rm tetrahedron, icosahedron, dodecahedron}&0&6&0&-4\\
+\hline
+\text{\rm cube}&0&0&6&5\\
+\hline
+\text{\rm octahedron}&6&0&0&5\\
+\hline
+\text{\rm other cube}&0&4&2&-1\\
+\hline
+\text{\rm other octahedron}&2&4&0&-1\\
+\hline
+\end{array}$$
+with the first row corresponding to the solids whose axes cross the edges.
+\end{theorem}
+
+\begin{proof}
+A nontrivial element of $\Gamma$ fixes exactly 2 points of the sphere, its poles. If a cell is invariant under a half-turn, so is its center, which is therefore a pole, and conversely, a pole inside an open cell forces this cell to be invariant. No cell is invariant under the whole $\Gamma$, because its center cannot lie on the 3 axes. Thus the cell orbits have 4 or 2 elements, and each orbit of size 2 contains 2 poles, and contributes $\mathbb C^2$, by Proposition \ref{prop:orbits}. This gives the formula of $C(V_j)$, and the number of blocks is $c_j+(n_j-c_j)/4=(n_j+3c_j)/4$. The alternating sum of the dimensions is the Euler characteristic $v-e+f=2$, and the alternating sum of the numbers of blocks is $(2+3(c_0-c_1+c_2))/4=5-3c_1/2$. The table follows from the position of the axes, discussed in section 3.
+\end{proof}
+
+As an example, for the icosahedron we obtain the algebras $M_2(\mathbb C)^{\oplus3}$, $\mathbb C^6\oplus M_2(\mathbb C)^{\oplus6}$ and $M_2(\mathbb C)^{\oplus5}$, of dimensions $12,30,20$. We will see in section 10 that the strange number $5-3c_1/2$ is related to the $K$-theory of the twisted sphere. Regarding now the incidence relations, the canonical traces are the ones making them behave well:
+
+\begin{proposition}\label{prop:incidence}
+Given $\Gamma$-sets $I,K$ and an invariant incidence relation between them, the maps
+$$P(f)(k)=\sum_{i\in k}f(i)\quad,\quad Q(g)(i)=\sum_{k\ni i}g(k)$$
+are completely positive maps $C(I^\theta)\to C(K^\theta)$ and $C(K^\theta)\to C(I^\theta)$, and we have $Q=P^*$, with respect to the canonical traces.
+\end{proposition}
+
+\begin{proof}
+The invariance of the incidence relation shows that $P,Q$ preserve the equivariance, and they are completely positive, as sums of evaluations. Using the formula of the canonical traces from Proposition \ref{prop:orbits}, we have $<P(f),g>=\sum_{i\in k}tr(g(k)^*f(i))=<f,Q(g)>$.
+\end{proof}
+
+In the case of the vertex-edge incidence, we obtain a factorization of the adjacency, which is the same as in the classical case, the line graph being the graph having the edges as vertices, with 2 edges being adjacent when they have a common endpoint:
+
+\begin{theorem}\label{thm:line}
+For any framed solid, the endpoint sum $P:C(V_0)\to C(V_1)$ satisfies
+$$P^*P=q+d\quad,\quad PP^*=2+d_E$$
+where $d$ is the twisted adjacency, and $d_E$ is the twisted adjacency of the line graph.
+\end{theorem}
+
+\begin{proof}
+Classically, $P^*P$ counts each vertex once for each of its $q$ edges, and each neighbor once, and $PP^*$ counts each edge twice, and each edge sharing an endpoint with it once. These formulas transport to the twisted case, by Proposition \ref{prop:transport}.
+\end{proof}
+
+For the tetrahedron, the edge midpoints are the 6 points $\pm e_k$, forming an octahedron, which is the line graph, and the twisted edge algebra is $\mathbb C^6$. We label its characters by the points $\pm e_k$, by evaluating $g(\pm e_k)$ on the $+1$ eigenvector of $\sigma_k$, and we have:
+
+\begin{proposition}\label{prop:tetincidence}
+For the twisted tetrahedron, the endpoint sum $P:M_2(\mathbb C)\to\mathbb C^6$ is given by
+$$P(s+x\cdot\sigma)(\pm e_k)=2s\pm2x_k$$
+and $P^*P-3$ is the tetrahedral adjacency $J-1$, while $PP^*-2$ is the octahedral adjacency.
+\end{proposition}
+
+\begin{proof}
+The edge from $(1,1,1)$ to its image under $R_k$ has midpoint $e_k$, so we have $P(a)(e_k)=a+\sigma_ka\sigma_k=2s+2x_k\sigma_k$, and $P(a)(-e_k)$ is obtained by conjugating with another Pauli matrix, which changes the sign of $x_k$. The other assertions follow from the previous theorem.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw (-0.55,1.55)--(1.28,-0.47);
+\draw (-0.55,1.55)--(-1.28,-1.12);
+\draw (-0.55,1.55)--(0.55,0.04);
+\draw (1.28,-0.47)--(-1.28,-1.12);
+\draw (1.28,-0.47)--(0.55,0.04);
+\draw (-1.28,-1.12)--(0.55,0.04);
+\draw[qgold,densely dotted] (0.36,0.54)--(-0.91,0.22);
+\draw[qgold,densely dotted] (0.36,0.54)--(0.00,0.79);
+\draw[qgold,densely dotted] (0.36,0.54)--(0.00,-0.79);
+\draw[qgold,densely dotted] (0.36,0.54)--(0.91,-0.22);
+\draw[qgold] (-0.91,0.22)--(0.00,0.79);
+\draw[qgold,densely dotted] (-0.91,0.22)--(0.00,-0.79);
+\draw[qgold] (-0.91,0.22)--(-0.36,-0.54);
+\draw[qgold] (0.00,0.79)--(0.91,-0.22);
+\draw[qgold] (0.00,0.79)--(-0.36,-0.54);
+\draw[qgold,densely dotted] (0.00,-0.79)--(0.91,-0.22);
+\draw[qgold] (0.00,-0.79)--(-0.36,-0.54);
+\draw[qgold] (0.91,-0.22)--(-0.36,-0.54);
+\fill[qblue] (-0.55,1.55) circle(0.07);
+\fill[qblue] (1.28,-0.47) circle(0.07);
+\fill[qblue] (-1.28,-1.12) circle(0.07);
+\fill[qblue] (0.55,0.04) circle(0.07);
+\fill[qgold] (0.36,0.54) circle(0.06);
+\fill[qgold] (-0.91,0.22) circle(0.06);
+\fill[qgold] (0.00,0.79) circle(0.06);
+\fill[qgold] (0.00,-0.79) circle(0.06);
+\fill[qgold] (0.91,-0.22) circle(0.06);
+\fill[qgold] (-0.36,-0.54) circle(0.06);
+\end{tikzpicture}
+\caption{The tetrahedron, in blue, and its edge midpoints, in gold, forming an octahedron. The endpoint sum becomes a completely positive map $P:M_2(\mathbb C)\to\mathbb C^6$, factorizing the adjacencies of both solids.}
+\label{fig:incidence}
+\end{figure}
+
+The quantum symmetry group of the twisted tetrahedron is $SO_3$, and the twisted octahedron, which is classical, has as quantum symmetry group $H_3^+$. The program {\tt incidence.py} checks the above results, for all 7 framed solids, and also computes the cellular homology, $\mathbb C,0,\mathbb C$, which is preserved when twisting the cellular chain complex. When we require the symmetries to preserve the incidence, all the quantum symmetry disappears:
+
+\begin{theorem}\label{thm:joint}
+The quantum symmetry group of the twisted tetrahedron preserving the vertices, edges and faces, along with all their incidence maps, is the group $S_4\subset SO_3$ formed by the signed permutation matrices of determinant $1$.
+\end{theorem}
+
+\begin{proof}
+The action on the vertices factors through $S_{M_2}^+=SO_3$, so it has commuting coefficients. The algebra $\mathbb C^6$ is generated by $P(\sigma_k)/2$, which are the coordinate functions $\pm e_k\to\pm1$, so the action on the edges is determined by that on the vertices, and has commuting coefficients too. The faces correspond to the opposite vertices, with the vertex-face incidence being $J-1$, which is invertible, so the same holds for them. Thus our quantum group is a group, formed by the rotations whose action on $x$ permutes the 6 linear forms $s\pm x_k$, which are the signed permutation matrices. Conversely, these 24 matrices preserve all the incidence maps, and they form the rotation group of the cube, which is $S_4$.
+\end{proof}
+
+\section{The twisted real sphere}
+
+The cells of all the framed solids lie, after radial projection, on the same sphere $S^2$, which is invariant under $\Gamma$. Thus, we can twist the sphere itself, as follows:
+
+\begin{definition}\label{def:sphere}
+The twisted sphere $(S^2)^\theta$ is the compact quantum space given by
+$$C((S^2)^\theta)=\Big\{f\in C(S^2,M_2(\mathbb C))\Big|f(gx)=U_gf(x)U_g^*,\forall g\in\Gamma\Big\}$$
+with the pointwise operations, and the uniform norm.
+\end{definition}
+
+The structure of this algebra is given by the same stabilizer computation as in the finite case. The orbits of $\Gamma$ on the sphere are free, except for the 3 pairs of poles, and the quotient is again a sphere, as illustrated in Figure \ref{fig:sphere}:
+
+\begin{proposition}\label{prop:fibers}
+The algebra $C((S^2)^\theta)$ is the algebra of sections of a bundle over the quotient $S^2/\Gamma$, which is homeomorphic to $S^2$, with fiber $M_2(\mathbb C)$ outside $3$ points, coming from the poles, where the fiber is $\mathbb C^2$. The restriction to the cell centers gives surjective morphisms $C((S^2)^\theta)\to C(V_j)$, for any framed solid, and any $j$.
+\end{proposition}
+
+\begin{proof}
+The fibers are those from Proposition \ref{prop:orbits}. The 3 coordinate planes divide the sphere into 8 octants, which are mapped by $\Gamma$ onto each other, in 2 orbits of 4, so the quotient is made of 2 triangles, glued along their boundaries, and is a sphere. For the last assertion, an equivariant function on a finite invariant set extends to a continuous function on the sphere, which can be made equivariant by averaging over $\Gamma$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[black!40] (0,0) circle(1.4);
+\draw[black!25] (-1.4,0) arc(180:360:1.4 and 0.4);
+\draw[black!25,dotted] (1.4,0) arc(0:180:1.4 and 0.4);
+\draw[black!30] (0,-1.75)--(0,1.75) (-1.65,-0.35)--(1.65,0.35) (-0.9,0.65)--(0.9,-0.65);
+\foreach \p in {(0,1.4),(0,-1.4),(1.37,0.29),(-1.37,-0.29),(0.75,-0.54),(-0.75,0.54)} \fill[qgold] \p circle(0.08);
+\node at (0,-2.2) {$S^2$, with its $6$ poles};
+\draw[->] (2.3,0)--(3.3,0); \node at (2.8,0.3) {$/\Gamma$};
+\draw (4.2,-1)--(6.2,-1)--(5.2,0.9)--cycle; \draw (6.8,-1)--(8.8,-1)--(7.8,0.9)--cycle;
+\foreach \p in {(4.2,-1),(6.2,-1),(5.2,0.9),(6.8,-1),(8.8,-1),(7.8,0.9)} \fill[qgold] \p circle(0.08);
+\node at (5.2,-0.4) {$M_2$}; \node at (7.8,-0.4) {$M_2$};
+\node at (6.5,-2.2) {$2$ triangles, glued along their boundaries};
+\end{tikzpicture}
+\caption{The quotient $S^2/\Gamma$ is made of $2$ triangles glued along their boundaries, and is a sphere. The fiber of the twisted sphere is $M_2(\mathbb C)$, except at the $3$ corners, coming from the poles, where it is $\mathbb C^2$.}
+\label{fig:sphere}
+\end{figure}
+
+Consider now the anticommutative sphere $S^2_{\mathbb R,-1}$ from \cite{ba2}, whose algebra is the universal $C^*$-algebra generated by 3 self-adjoint elements $x_1,x_2,x_3$, which pairwise anticommute, and satisfy $x_1^2+x_2^2+x_3^2=1$. We have the following result, with the presentation via projections being the one studied in \cite{krs,sav}:
+
+\begin{theorem}\label{thm:sphere}
+The twisted sphere is the anticommutative sphere, $(S^2)^\theta=S^2_{\mathbb R,-1}$, with coordinates $X_i(x)=x_i\sigma_i$. Equivalently, its algebra is the universal $C^*$-algebra generated by $4$ projections satisfying $p_1+p_2+p_3+p_4=2$. The abelianization is $\mathbb C^6$, with the $6$ characters being the poles, or the edges of a tetrahedron, consisting of choices of $2$ projections among $4$.
+\end{theorem}
+
+\begin{proof}
+The functions $X_i$ are equivariant, self-adjoint, pairwise anticommuting, with $\sum_iX_i^2=1$. They generate $C((S^2)^\theta)$, because averaging over $\Gamma$ a polynomial $x^\alpha m$, with $m\in M_2(\mathbb C)$, keeps only the component of $m$ along the Pauli matrix corresponding to the character of $x^\alpha$, and gives a multiple of a product of $X_i$'s. Conversely, given operators $a_1,a_2,a_3$ satisfying the relations, the operators $a_i\otimes\bar{\sigma}_i$ commute, and their squares sum up to $1$, so by functional calculus we have a representation of $C(S^2)$, mapping $x_i\to a_i\otimes\bar{\sigma}_i$. Tensoring with the identity of $M_2(\mathbb C)$, each $X_i$ becomes $a_i\otimes\bar{\sigma}_i\otimes\sigma_i$, and on the subspace $H\otimes\xi$, with $\xi=e_1\otimes e_1+e_2\otimes e_2$, which is fixed by all $\bar{\sigma}_i\otimes\sigma_i$, we obtain the operators $a_i$. Thus our algebra is universal. Regarding the projections, the formulas $2p_1-1=x_1+x_2+x_3$, $2p_2-1=x_1-x_2-x_3$, $2p_3-1=-x_1+x_2-x_3$, $2p_4-1=-x_1-x_2+x_3$ show that the relations $(2p_i-1)^2=1$ are equivalent to the anticommutation relations, together with $\sum_ix_i^2=1$, and that $\sum_ip_i=2$. Finally, in the commutative case the anticommutation forces $x_ix_j=0$ for $i\neq j$, so the characters are the 6 poles, and in terms of projections, they correspond to the choices of 2 projections equal to $1$.
+\end{proof}
+
+Since the 4 projections are labeled by the vertices of a tetrahedron, the quantum permutation group $S_4^+$ can act on them. This quantum group is the twist $SO_3^{-1}$ of $SO_3$, as shown in \cite{bbi}, and this provides an analogue of the rotation action of $SO_3$ on $S^2$:
+
+\begin{theorem}\label{thm:action}
+The quantum group $S_4^+=SO_3^{-1}$ acts faithfully on $S^2_{\mathbb R,-1}$, via
+$$\Phi(p_i)=\sum_jp_j\otimes u_{ji}$$
+with $u$ being the fundamental magic unitary of $S_4^+$. This action does not descend to the abelianization $\mathbb C^6$, which is the twisted edge algebra of the tetrahedron.
+\end{theorem}
+
+\begin{proof}
+Since the entries of a magic unitary are projections, summing up to $1$ on rows and columns, with orthogonal entries on each column, the elements $\Phi(p_i)$ are projections, summing up to $2$, and we obtain an action. This action is faithful, because the projections $p_i$ are linearly independent, as shown by evaluating at the 6 characters. Assume now that the action descends to $\mathbb C^6$, and consider a magic unitary having diagonal blocks $\begin{pmatrix}a&1-a\\1-a&a\end{pmatrix}$ and $\begin{pmatrix}b&1-b\\1-b&b\end{pmatrix}$, with $a,b$ noncommuting projections. If the action descended to $\mathbb C^6$, evaluating the first leg at the character where $p_1=p_3=1$ would show that $u_{11},u_{33}$ commute. But these are mapped by this magic unitary into $a,b$, which is a contradiction.
+\end{proof}
+
+\section{K-theory and cell counts}
+
+In this section we compute the $K$-theory of the twisted sphere, and compare it with the cell algebras from section 8. We use standard $K$-theory for $C^*$-algebras, as in \cite{bla}. We have:
+
+\begin{theorem}\label{thm:k}
+The twisted sphere has $K_0=\mathbb Z^5$ and $K_1=0$. More precisely, the $6$ characters give a map $K_0\to\mathbb Z^6$, whose image consists of the vectors $(r_k^\pm)$ having equal sums $r_k^++r_k^-$, for $k=1,2,3$, and whose kernel is generated by the Bott class.
+\end{theorem}
+
+\begin{proof}
+Let $D\subset S^2/\Gamma$ be the set of 3 points coming from the poles, and $E$ the matrix bundle from Proposition \ref{prop:fibers}, which can be filled in at the points of $D$ with the full fiber $M_2(\mathbb C)$. Over a sphere, a bundle of algebras $M_2(\mathbb C)$ is the endomorphism bundle of a vector bundle, because $H^3(S^2,\mathbb Z)=0$, and so $C(S^2/\Gamma,E)$ is Morita equivalent to $C(S^2)$, and the same holds for the ideal $J=C_0(S^2/\Gamma-D,E)$. The exact sequence $0\to J\to C(S^2)\to\mathbb C^3\to0$ gives $K_0(J)=\mathbb Z$, generated by the Bott class, and $K_1(J)=\mathbb Z^3/\mathbb Z(1,1,1)$, with the boundary map $\mathbb Z^3\to K_1(J)$ being the quotient map. Now our algebra fits into the exact sequence $0\to J\to C((S^2)^\theta)\to(\mathbb C^2)^3\to0$, and by naturality, the boundary map is
+$$\mathbb Z^6\to\mathbb Z^3/\mathbb Z(1,1,1)\quad,\quad(r_k^\pm)\to(r_k^++r_k^-)_k$$
+because the minimal projections of $\mathbb C^2$ have rank 1 in $M_2(\mathbb C)$. This map is onto, so $K_1=0$, and its kernel is free of rank 4, given by the condition in the statement. Thus $K_0$ is an extension of $\mathbb Z^4$ by $\mathbb Z$, which splits, and this gives the result.
+\end{proof}
+
+We compare now this computation with the decompositions into open cells, coming from the 7 framed solids. For a $C^*$-algebra $A$ with finitely generated $K$-groups, we use the $K$-theoretic Euler characteristic $\chi_K(A)=rank(K_0(A))-rank(K_1(A))$, which is additive over the exact sequences, by the 6-term exact sequence. For the open cells, we have:
+
+\begin{proposition}\label{prop:contributions}
+The contributions to $\chi_K$ of the orbits of open cells are as follows,
+$$\begin{array}{|l|c|c|c|}
+\hline
+\text{\rm orbit}&\text{\rm vertices}&\text{\rm edges}&\text{\rm faces}\\
+\hline
+\text{\rm free}&1&-1&1\\
+\hline
+\text{\rm stabilizer of order }2&2&1&2\\
+\hline
+\end{array}$$
+with the second edge entry corresponding to the edges reversed by a half-turn.
+\end{proposition}
+
+\begin{proof}
+A free orbit of open $j$-cells gives $C_0(\mathbb R^j,M_2(\mathbb C))$, contributing $(-1)^j$, by Bott periodicity. An invariant vertex gives $\mathbb C^2$. A reversed edge folds at its midpoint, and gives the algebra $\{a\in C_0([0,1),M_2(\mathbb C))|a(0)\in\mathbb C^2\}$, which is the mapping cone of the inclusion $\mathbb C^2\subset M_2(\mathbb C)$, with $K_0=\ker(\mathbb Z^2\to\mathbb Z)=\mathbb Z$ and $K_1=0$, contributing $1$. Finally, an invariant face gives the fiber $\mathbb C^2$ at its center, contributing $2$, plus a punctured open disk, which contributes $0$.
+\end{proof}
+
+Summing these contributions, we obtain a result which is independent of the framed solid, as it should be, but which differs from the naive count of the blocks from section 8. For instance, for the tetrahedron the count is $1+3+1=5$, coming from one free orbit of vertices, 3 orbits of reversed edges, and one free orbit of faces, and the program {\tt twist.py} computes these contributions for all 7 framed solids. In general, we have:
+
+\begin{theorem}\label{thm:euler}
+For any framed Platonic solid, the open cells give $\chi_K=5$, in agreement with $K_0=\mathbb Z^5$ and $K_1=0$. The difference with the alternating number of blocks $5-3c_1/2$ comes from the $c_1/2$ orbits of reversed edges, each contributing $1$ instead of $-2$.
+\end{theorem}
+
+\begin{proof}
+By additivity, the sum of the contributions is $\chi_K$ of the twisted sphere, which is $5$, by Theorem \ref{thm:k}. As for the comparison, the cell algebras count each orbit by its number of blocks, $1$ for the free orbits, and $2$ for the orbits of size $2$. This agrees with the contributions above, except for the reversed edges, where the difference is $1-(-2)=3$, and this gives $5-3c_1/2+3c_1/2=5$.
+\end{proof}
+
+\section{Designs and real structures}
+
+We discuss here some further features of the twisted solids, regarding integration, quantum measurements, and real structures. Let us start with integration. Recall that a finite set $X\subset S^2$ is called a spherical $m$-design when the averages over $X$ of the polynomials of degree $\leq m$ are equal to their integrals over the sphere \cite{dgs}. We have:
+
+\begin{proposition}\label{prop:designs}
+The vertices of the tetrahedron form a $2$-design, those of the cube and octahedron form $3$-designs, and those of the icosahedron and dodecahedron form $5$-designs, after normalizing them to the unit sphere.
+\end{proposition}
+
+\begin{proof}
+This is well-known, and follows from symmetry considerations, along with the computation of the moments $x_i^2$, $x_i^4$, $x_i^2x_j^2$, which for the icosahedron and dodecahedron are $1/3,1/5,1/15$, as for the sphere, by using $\phi^2=\phi+1$.
+\end{proof}
+
+In the twisted case, we can use the twisted coordinates $X_i(x)=x_i\sigma_i$, which are elements of the twisted vertex algebras, and of the twisted sphere, and the normalized traces
+$$h_X(f)=\frac{1}{|X|}\sum_{x\in X}tr(f(x))\quad,\quad h_{S^2}(f)=\int_{S^2}tr(f(x))dx$$
+with $dx$ being the uniform measure. The point is that the twisted coordinates do not commute, so the moments depend on the order of the variables, and we have:
+
+\begin{theorem}\label{thm:designs}
+For any framed solid $X$, and any ordered word $X_{i_1}\ldots X_{i_k}$ of length $k\leq m$, with $m=2,3,3,5,5$ for the tetrahedron, cube, octahedron, icosahedron and dodecahedron, and $m=3$ for the other cube and octahedron, we have
+$$h_X(X_{i_1}\ldots X_{i_k})=h_{S^2}(X_{i_1}\ldots X_{i_k})$$
+and these bounds are sharp, the first discrepancies being as follows,
+$$\begin{array}{|l|c|c|c|c|c|}
+\hline
+\text{\rm solid}&\text{\rm tetrahedron}&\text{\rm cube}&\text{\rm octahedron}&\text{\rm icosahedron}&\text{\rm dodecahedron}\\
+\hline
+\text{\rm word}&X_1X_2X_3&X_1^4&X_1^4&X_1^6&X_1^6\\
+\hline
+h_X&i/(3\sqrt3)&1/9&1/3&2/15&4/27\\
+\hline
+h_{S^2}&0&1/5&1/5&1/7&1/7\\
+\hline
+\end{array}$$
+for the standard solids, and $h_X(X_1^4)=2/9,1/6$ for the other cube and octahedron.
+\end{theorem}
+
+\begin{proof}
+We have $X_{i_1}(x)\ldots X_{i_k}(x)=x_{i_1}\ldots x_{i_k}\sigma_{i_1}\ldots\sigma_{i_k}$, so the normalized trace of an ordered word is the classical moment of the corresponding monomial, times the scalar $tr(\sigma_{i_1}\ldots\sigma_{i_k})$, which is the same for the solid and for the sphere. Thus the result follows from Proposition \ref{prop:designs}, and its analogue for the other cube and octahedron, which are $3$-designs too, and the sharpness follows from the computation of the moments in the table.
+\end{proof}
+
+Thus, the twisted solids are quantum spherical designs, with the ordered moments being controlled by the classical ones. The program {\tt designs.py} checks this, for all ordered words. Regarding now quantum measurements, recall that a symmetric informationally complete measurement for the qubit is given by 4 rank one projections $Q_j$ with $\sum_jQ_j=2$ and $tr(Q_iQ_j)=1/6$ for $i\neq j$, see \cite{rbs,ssz}. We have:
+
+\begin{proposition}\label{prop:sic}
+Each of the $2$ parity classes of diametral states of the twisted tetrahedron, with Bloch vectors $r_j$, produces a symmetric informationally complete measurement $Q_j=(1+r_j\cdot\sigma)/2$, and the probabilities $(1+r\cdot r_j)/4$ of the outcomes determine the state $r$.
+\end{proposition}
+
+\begin{proof}
+The vectors $r_j$ in a parity class are the vertices of a regular tetrahedron, so $\sum_jr_j=0$ and $r_i\cdot r_j=-1/3$ for $i\neq j$, which give $\sum_jQ_j=2$ and $tr(Q_iQ_j)=(1+r_i\cdot r_j)/4=1/6$. The probabilities are $Tr(\rho Q_j)/2$ with $\rho=(1+r\cdot\sigma)/2$, and the formula $\sum_jr_jr_j^t=4/3$ gives $\sum_j(1+r\cdot r_j)r_j/4=r/3$, which recovers $r$.
+\end{proof}
+
+Finally, let us discuss the real structures, in the sense of Connes \cite{co2}. For the twisted cube, $C(I^\theta)=M_2(\mathbb C)\oplus M_2(\mathbb C)$, with the blocks corresponding to $(1,1,1)$ and $(-1,-1,-1)$, and acting on itself by left multiplication, the central inversion produces the antiunitary $J_0(x,y)=(y^*,x^*)$, and the bipartition produces the grading $\gamma(x,y)=(x,-y)$. With $d$ playing the role of the Dirac operator, we have the following result, showing that we have the same $KO$-dimension as in the finite geometry of the Standard Model \cite{bar,ccm}, but that the first order condition fails:
+
+\begin{theorem}\label{thm:real}
+For the twisted cube, we have $J_0^2=1$, $J_0d=dJ_0$, $J_0\gamma=-\gamma J_0$ and $d\gamma=-\gamma d$, which are the signs of $KO$-dimension $6$, and the order zero condition holds. However, any operator $D$ anticommuting with $\gamma$ and satisfying the first order condition $[[D,L_a],J_0L_bJ_0^{-1}]=0$ for all $a,b$ must vanish.
+\end{theorem}
+
+\begin{proof}
+We have $d(x,y)=(T(y),T(x))$ with $T(y)=\sum_k\sigma_ky\sigma_k$, as in the proof of Theorem \ref{thm:cube}, and since $T(y^*)=T(y)^*$, all the sign relations follow. The operators $J_0L_bJ_0^{-1}$ are right multiplications, which commute with the left ones, and this is the order zero condition. For the last assertion, take $a=b=(1,-1)$, so that $L_a=\gamma$ and $J_0L_bJ_0^{-1}=-\gamma$. If $D$ anticommutes with $\gamma$ then $[[D,\gamma],-\gamma]=-4D$, so the first order condition forces $D=0$.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{and}N. Andruskiewitsch, About finite dimensional Hopf algebras, {\em Contemp. Math.} {\bf 294} (2002), 1--57.
+
+\bibitem{ba1}T. Banica, Symmetries of a generic coaction, {\em Math. Ann.} {\bf 314} (1999), 763--780.
+
+\bibitem{ba2}T. Banica, Liberations and twists of real and complex spheres, {\em J. Geom. Phys.} {\bf 96} (2015), 1--25.
+
+\bibitem{bbi}T. Banica and J. Bichon, Quantum groups acting on 4 points, {\em J. Reine Angew. Math.} {\bf 626} (2009), 75--114.
+
+\bibitem{bbc}T. Banica, J. Bichon and B. Collins, The hyperoctahedral quantum group, {\em J. Ramanujan Math. Soc.} {\bf 22} (2007), 345--384.
+
+\bibitem{bop}T. Banica and Opus 5.5, A brief initiation to quantum graphs, \mbox{zenodo:24706239} (2026).
+
+\bibitem{bar}J.W. Barrett, A Lorentzian version of the non-commutative geometry of the standard model of particle physics, {\em J. Math. Phys.} {\bf 48} (2007), 012303.
+
+\bibitem{bna}J. Bichon and S. Natale, Hopf algebra deformations of binary polyhedral groups, {\em Transform. Groups} {\bf 16} (2011), 339--374.
+
+\bibitem{bla}B. Blackadar, K-theory for operator algebras, Cambridge Univ. Press (1998).
+
+\bibitem{ccm}A.H. Chamseddine, A. Connes and M. Marcolli, Gravity and the standard model with neutrino mixing, {\em Adv. Theor. Math. Phys.} {\bf 11} (2007), 991--1089.
+
+\bibitem{co1}A. Connes, Noncommutative geometry, Academic Press (1994).
+
+\bibitem{co2}A. Connes, Gravity coupled with matter and the foundation of non-commutative geometry, {\em Comm. Math. Phys.} {\bf 182} (1996), 155--176.
+
+\bibitem{coq}R. Coquereaux, Notes on the quantum tetrahedron, {\em Mosc. Math. J.} {\bf 2} (2002), 41--80.
+
+\bibitem{cox}H.S.M. Coxeter, Regular polytopes, Dover (1973).
+
+\bibitem{dgs}P. Delsarte, J.M. Goethals and J.J. Seidel, Spherical codes and designs, {\em Geom. Dedicata} {\bf 6} (1977), 363--388.
+
+\bibitem{doi}Y. Doi, Braided bialgebras and quadratic bialgebras, {\em Comm. Algebra} {\bf 21} (1993), 1731--1749.
+
+\bibitem{gna}C. Galindo and S. Natale, Simple Hopf algebras and deformations of finite groups, {\em Math. Res. Lett.} {\bf 14} (2007), 943--954.
+
+\bibitem{gr1}D. Gromada, Some examples of quantum graphs, {\em Lett. Math. Phys.} {\bf 112} (2022), 122.
+
+\bibitem{gr2}D. Gromada, Quantum association schemes, \mbox{arXiv:2404.06157} (2024).
+
+\bibitem{krs}S.A. Kruglyak, V.I. Rabanovich and Yu.S. Samoilenko, On sums of projections, {\em Funct. Anal. Appl.} {\bf 36} (2002), 182--195.
+
+\bibitem{kwe}G. Kuperberg and N. Weaver, A von Neumann algebra approach to quantum metrics, {\em Mem. Amer. Math. Soc.} {\bf 215} (2012).
+
+\bibitem{mat}J. Matsuda, Classification of quantum graphs on $M_2$ and their quantum automorphism groups, {\em J. Math. Phys.} {\bf 63} (2022), 092201.
+
+\bibitem{mck}J. McKay, Graphs, singularities, and finite groups, {\em Proc. Sympos. Pure Math.} {\bf 37} (1980), 183--186.
+
+\bibitem{mrv}B. Musto, D.J. Reutter and D. Verdon, A compositional approach to quantum functions, {\em J. Math. Phys.} {\bf 59} (2018), 081706.
+
+\bibitem{nat}S. Natale, Semisimple Hopf algebras of dimension 60, {\em J. Algebra} {\bf 324} (2010), 3017--3034.
+
+\bibitem{nik}D. Nikshych, $K_0$-rings and twisting of finite dimensional semisimple Hopf algebras, {\em Comm. Algebra} {\bf 26} (1998), 321--342.
+
+\bibitem{ocn}A. Ocneanu, Paths on Coxeter diagrams: from Platonic solids and singularities to minimal models and subfactors, {\em Fields Inst. Monogr.} {\bf 13} (1999), 243--323.
+
+\bibitem{rbs}J.M. Renes, R. Blume-Kohout, A.J. Scott and C.M. Caves, Symmetric informationally complete quantum measurements, {\em J. Math. Phys.} {\bf 45} (2004), 2171--2180.
+
+\bibitem{ri1}M.A. Rieffel, Metrics on state spaces, {\em Doc. Math.} {\bf 4} (1999), 559--600.
+
+\bibitem{ri2}M.A. Rieffel, Matrix algebras converge to the sphere for quantum Gromov-Hausdorff distance, {\em Mem. Amer. Math. Soc.} {\bf 168} (2004).
+
+\bibitem{sav}Y. Savchuk, $C^*$-algebra generated by four projections with sum equal to 2, {\em Algebra Discrete Math.} {\bf 3} (2004), 126--134.
+
+\bibitem{scb}P. Schauenburg, Hopf bigalois extensions, {\em Comm. Algebra} {\bf 24} (1996), 3797--3825.
+
+\bibitem{sch}S. Schmidt, On the quantum symmetry of distance-transitive graphs, {\em Adv. Math.} {\bf 368} (2020), 107150.
+
+\bibitem{ssz}W. Slomczynski and A. Szymusiak, Highly symmetric POVMs and their informational power, {\em Quantum Inf. Process.} {\bf 15} (2016), 565--606.
+
+\bibitem{ver}R. Vergnioux, Orientation of quantum Cayley trees and applications, {\em J. Reine Angew. Math.} {\bf 580} (2005), 101--138.
+
+\bibitem{wa1}S. Wang, Quantum symmetry groups of finite spaces, {\em Comm. Math. Phys.} {\bf 195} (1998), 195--211.
+
+\bibitem{wea}N. Weaver, Quantum graphs as quantum relations, {\em J. Geom. Anal.} {\bf 31} (2021), 9090--9112.
+
+\bibitem{wo1}S.L. Woronowicz, Compact matrix pseudogroups, {\em Comm. Math. Phys.} {\bf 111} (1987), 613--665.
+
+\end{thebibliography}
+
+\end{document}
